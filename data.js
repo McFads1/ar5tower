@@ -225,7 +225,7 @@ const ROOMS = [
   {
     id: 'lobby', floor: 'L', name: 'Lobby', win: [24, 77, 27, 8], eyes: [20, 37],
     text: 'Everyone is welcome. Everyone also goes through Big O.',
-    alt: 'Big O standing guard with crossed arms in a black marble lobby with a chrome AR over the front desk, a blue staircase and a security gate',
+    alt: 'Big O in a navy security uniform and SECURITY cap, a badge on his chest and a radio on his shoulder, standing guard with crossed arms in a black marble lobby with a chrome AR over the front desk, a blue staircase and a security gate',
     hello: 'Welcome to the tower. Big O saw you coming from the parking lot.',
     things: [
       { name: 'Directory', at: [29, 53, 9, 8], open: true },
