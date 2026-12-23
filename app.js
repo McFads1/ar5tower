@@ -4,7 +4,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
-const roomOf = id => ROOMS.find(r => r.id === id);
+const roomOf = id => ROOMS.find(r => r.id === id) || SECRET.find(r => r.id === id);
 const pick = a => a[Math.random() * a.length | 0];
 const src = id => `img/${id}.webp`;
 
@@ -50,7 +50,7 @@ function draw(r) {
   document.title = r ? `${r.name} | The AR5 Tower` : 'The AR5 Tower';
   scrollTo(0, 0);
   if (!r) return;
-  $('#floor').textContent = r.jail ? 'Outside the tower' : r.floor === 'L' ? 'Ground floor' : r.floor === 'H' ? 'Roof' : r.floor === 'B' ? 'Basement' : `Floor ${r.floor}`;
+  $('#floor').textContent = r.secret ? 'Floor not found' : r.jail ? 'Outside the tower' : r.floor === 'L' ? 'Ground floor' : r.floor === 'H' ? 'Roof' : r.floor === 'B' ? 'Basement' : `Floor ${r.floor}`;
   $('#rname').textContent = r.name;
   $('#rtext').textContent = r.text;
   $('#who').innerHTML = Object.values(PEOPLE).filter(p => p.room === r.id && !p.hidden).map(p =>
@@ -58,9 +58,9 @@ function draw(r) {
   $('#things').innerHTML = r.things.map((t, i) => `<button data-poke="${i}">${esc(t.name)}</button>`).join('');
   $('#stage').innerHTML = `<img src="${src(r.id)}" alt="${esc(r.alt)}">`
     + r.things.map((t, i) => { const [x, y, w, h] = t.at; return `<button class="spot" data-poke="${i}" aria-label="${esc(t.name)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--dot:${t.dot || 50}%"></button>`; }).join('')
-    + (r.eyes && (spy || Math.random() < .5) ? `<button class="eyes" aria-label="Something in the dark" style="left:${r.eyes[0]}%;top:${r.eyes[1]}%"></button>` : '');
+    + (r.eyes && (spy || Math.random() < .5) ? `<button class="eyes"${spy ? ' data-trail' : ''} aria-label="Something in the dark" style="left:${r.eyes[0]}%;top:${r.eyes[1]}%"></button>` : '');
   say(spy ? 'Somebody was just here. Look for the eyes in the dark.' : r.hello);
-  const i = ROOMS.indexOf(r), up = ROOMS[i - 1], down = ROOMS[i + 1];
+  const i = ROOMS.indexOf(r), up = i < 0 ? null : ROOMS[i - 1], down = i < 0 ? null : ROOMS[i + 1];
   warm(up?.id); warm(down?.id);
   for (const [b, to, word] of [[$('#up'), up, 'Up'], [$('#down'), down, 'Down']]) {
     b.hidden = !to;
@@ -83,7 +83,7 @@ async function show(id, ride = true) {
     lift.classList.add('go'); lift.offsetWidth; lift.classList.add('shut');
     await wait(430);
     draw(r);
-    for (let i = a; i !== z;) { i += Math.sign(z - a); num.textContent = list[i]; await wait(85); }
+    for (let i = a; i !== z;) { i += Math.sign(z - a); num.textContent = list[i] ?? '?'; await wait(85); }
     await Promise.race([pic.decode().catch(() => {}), wait(2500)]);
     await wait(160);
     lift.classList.remove('shut');
@@ -165,6 +165,7 @@ addEventListener('click', e => {
   if (!b) return;
   if (b.dataset.go) { if ($('#card').open) $('#card').close(); trail = 'trail' in b.dataset; go(b.dataset.go); }
   else if (b.dataset.poke) poke(+b.dataset.poke);
+  else if ('trail' in b.dataset) { trail = false; go(SECRET[0].id); }   // the trail's eyes lead to the safehouse
   else { b.remove(); say(pick(NIKELL)); }
 });
 addEventListener('keydown', e => {

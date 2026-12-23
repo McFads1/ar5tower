@@ -275,3 +275,24 @@ const ROOMS = [
     ]
   }
 ];
+
+// Rooms that are not on the elevator panel or the tower. The first one is where Nikell's trail ends:
+// follow the trail from his badge, then click the eyes.
+const SECRET = [
+  {
+    id: 'safehouse', floor: '?', name: 'The safehouse', secret: true,
+    text: 'This floor is not on the panel. This room is not on the floor. You are not in it.',
+    alt: 'A dark wood-paneled spy office at night. Nikell, in a wet trench coat, black fedora, sunglasses and an earpiece, sits at a desk with a sly smile and a blue number 5 jersey under his coat. A corkboard of football photos and plays tied together with red string circles a big red 5. Monitors on the back wall play game film of defenses, a blue 5 jersey and a spare fedora hang on a coat rack, a green banker’s lamp lights a rotary phone, a coffee cup and a folder stamped TOP SECRET, and a rainy window looks out at the AR tower',
+    hello: 'N█k█ll: “Took you long enough. Sit. You were never here.”',
+    things: [
+      { name: 'N█k█ll', at: [45, 22, 43, 57], dot: 75, say: ['“Every defense in the league has a plan for AR. I have every plan.”', '“My cover? I wear the other team’s hat. Every Sunday. It itches.”', '“Ron gets the numbers. Key gets the names. AR gets the answers. You get nothing.”', '“The glasses stay on. I have seen things in film rooms you would not believe.”', '“You found me. That means I let you. Do not tell Big O.”'] },
+      { name: 'The board', at: [0, 6, 31.5, 56], say: ['Every red string ends at the 5. Every single one.', 'Thirty-one defensive coordinators. Thirty-one plans to stop AR. All of them pinned here. None of them worked.', 'One photo is just a blitz with “LOL” written on it.'] },
+      { name: 'Film', at: [47.5, 4, 29, 18], say: ['Rival film rooms, live. They have not noticed the extra guy in the back row.', 'He has watched this blitz 400 times. AR only needed to see it once.'] },
+      { name: 'Jersey', at: [31.7, 24, 12, 35.5], say: ['The spare. He wears one under the coat. Always.', 'Washed in secret. Dried in secret. Folded by Antoine, who also does not know about this room.'] },
+      { name: 'TOP SECRET folder', at: [42.6, 79, 35.8, 13], shake: true, say: ['You reach for it. N█k█ll clears his throat. You stop.', 'Operation 5. Page one says “He starts.” Every other page is redacted.', 'You read one line. The lights flickered. Put it back.'] },
+      { name: 'Rotary phone', at: [0, 70, 23, 23], say: ['One line. It only calls Ron.', 'It rang once. He said “Cover 2” and hung up. AR threw a touchdown four minutes later.'] },
+      { name: 'Coffee', at: [30.6, 71, 9, 9], say: ['Still hot. It is always still hot. Nobody has seen him make it.'] },
+      { name: 'Window', at: [88, 4, 12, 60], say: ['The tower, from somewhere you cannot find on a map.', 'The AR sign is the only light he trusts.'] }
+    ]
+  }
+];
