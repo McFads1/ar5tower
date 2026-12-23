@@ -56,9 +56,9 @@ const PEOPLE = {
     note: 'Key already knows you looked.'
   },
   nikell: {
-    name: 'N█k█ll', role: 'Secret D█uble Ag█nt', hidden: true,
-    file: { Floor: 'Seen on several', Clearance: '█████', 'Works for': 'Us', 'Also works for': '█████ (also us?)' },
-    note: 'If found, act natural. You are not acting natural.'
+    name: 'N█k█ll', role: 'Undercover Secret Agent', hidden: true, photo: 'nikell.webp',
+    file: { Assignment: 'Deep cover in every rival film room', Cover: 'Wears the other team’s hat. Hates it.', 'Under the coat': 'A number 5 jersey', 'Reports to': 'AR. Only AR.' },
+    note: 'Knows every defense’s plan for AR before the defense does. Brings it straight to Ron. If found, act natural. You are not acting natural.'
   },
   undisputed: {
     name: 'Undisputed', role: 'Resident of Cell 1', room: 'prison', jail: true, photo: 'undisputed.webp',
@@ -91,7 +91,7 @@ const ALIASES = {
 };
 
 // Said when somebody clicks the pair of eyes that sometimes turns up in a room.
-const NIKELL = ['Nobody was there.', 'That was a reflection. Of a person. Who does not work here.', 'You saw a plant.', 'The eyes have asked you to delete this.'];
+const NIKELL = ['Nobody was there.', 'That was a reflection. Of a person. Who does not work here.', 'You saw a plant.', 'The eyes have asked you to delete this.', 'Whoever it was had a number 5 under their coat. That is all you get.', 'A voice from the dark: “Cover 2. Blitz off the left edge.” Then nothing. AR already knows.'];
 
 const ROOMS = [
   {
