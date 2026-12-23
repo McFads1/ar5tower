@@ -74,6 +74,11 @@ const PEOPLE = {
     name: 'Blaine', role: 'Prison Security Guard', room: 'prison', photo: 'blaine.webp',
     file: { Post: 'Cell 1, both sides of the bars', Clearance: 'The keys, all of them', Smiles: '0 on shift', 'Takes heard': 'Every single one' },
     note: 'Has listened to Undisputed for three straight shifts. Has not blinked. Has not laughed.'
+  },
+  nick: {
+    name: 'Nick Lee', role: 'Chief Pilot, Air 5', room: 'helipad', photo: 'nick.webp',
+    file: { Callsign: 'Five', Passengers: '1, and you know who', 'Top speed': '4.43, like the 40', Clearance: '40.5 inches above yours' },
+    note: 'Has never taken the sunglasses off. Not at night. Not in the elevator. Says he will when AR misses a throw.'
   }
 };
 
@@ -81,7 +86,8 @@ const ALIASES = {
   ar: 'anthony', ar5: 'anthony', '5': 'anthony', richardson: 'anthony', tony: 'anthony', ant: 'anthony',
   'big o': 'bigo', big: 'bigo', o: 'bigo',
   rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel',
-  guard: 'blaine', security: 'blaine'
+  guard: 'blaine', security: 'blaine',
+  lee: 'nick', nicholas: 'nick', pilot: 'nick'
 };
 
 // Said when somebody clicks the pair of eyes that sometimes turns up in a room.
@@ -90,13 +96,15 @@ const NIKELL = ['Nobody was there.', 'That was a reflection. Of a person. Who do
 const ROOMS = [
   {
     id: 'helipad', floor: 'H', name: 'Helipad', win: [62, 24, 17, 8],
-    text: 'Arrivals, departures, and one parking spot nobody else is allowed to use.',
-    alt: 'A black helicopter with blue trim on the glowing rooftop landing pad',
-    hello: 'Windy. Hold on to your takes.',
+    text: 'Arrivals, departures, and one parking spot nobody else is allowed to use. Nick makes sure of it.',
+    alt: 'A black helicopter with blue trim and AIR 5 on its tail on the glowing rooftop landing pad, with a giant chrome AR set into the pad. Nick, the pilot, stands to the right in sunglasses and a navy flight jacket with a number 5 patch, under a stormy sky over the city',
+    hello: 'Windy. Hold on to your takes. Nick is not holding on to anything.',
     things: [
-      { name: 'Helicopter', at: [41, 22, 40, 27], say: ['Fueled up and ready. It can fly 80 yards on its back foot.', 'The seat is already adjusted to 6 foot 4.', 'Please stop asking to sit in it.'] },
-      { name: 'Landing pad', at: [19, 52, 65, 20], say: ['Rated for 244 pounds of quarterback at full speed.', 'The scuff marks are from hurdling.'] },
-      { name: 'Skyline', at: [82, 14, 18, 30], say: ['You can see Lucas Oil Stadium from here. It can see us too.', 'Somewhere down there, someone is typing a bad take. Ron has it on a chart.'] }
+      { name: 'Helicopter', at: [41, 23, 36, 26], say: ['Fueled up and ready. It can fly 80 yards on its back foot.', 'The seat is already adjusted to 6 foot 4.', 'Please stop asking to sit in it.'] },
+      { name: 'Tail', at: [67, 26, 10, 14], say: ['AIR 5. Nick asked for Air Force One. They said no. Nick made his own.', 'Painted in Colts blue. The paint was approved by Hooyan.'] },
+      { name: 'Nick', at: [78.5, 25, 12.5, 48], say: ['Only one passenger has ever flown with Nick. He is 6 foot 4 and he sits up front.', 'You asked for a ride. Nick looked at you through the sunglasses. That was the answer.', 'Pre-flight checklist: fuel, rotors, the number 5. In that order. Actually, the 5 first.', 'Nick does not need a runway. Neither does AR. They both just go.', 'He flew over the stadium once and the whole place started chanting. They thought it was AR. Nick let them.'] },
+      { name: 'Landing pad', at: [19, 52, 58, 20], say: ['Rated for 244 pounds of quarterback at full speed.', 'The scuff marks are from hurdling.'] },
+      { name: 'Skyline', at: [91, 14, 9, 26], say: ['You can see Lucas Oil Stadium from here. It can see us too.', 'Somewhere down there, someone is typing a bad take. Ron has it on a chart.'] }
     ]
   },
   {
