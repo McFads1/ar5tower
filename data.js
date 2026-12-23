@@ -277,7 +277,7 @@ const ROOMS = [
 ];
 
 // Rooms that are not on the elevator panel or the tower. The first one is where Nikell's trail ends:
-// follow the trail from his badge, then click the eyes.
+// the "Follow the trail" button on his badge.
 const SECRET = [
   {
     id: 'safehouse', floor: '?', name: 'The safehouse', secret: true,
