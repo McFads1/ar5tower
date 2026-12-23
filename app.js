@@ -35,12 +35,13 @@ for (const type of ['pointerover', 'focusin']) $('#outside').addEventListener(ty
 });
 
 /* ---------- rooms ---------- */
-let here = null, poked = {};
+let here = null, poked = {}, trail = false;   // trail: arriving from Nikell's badge, so his eyes always show
 
 function say(text) { $('#say').textContent = text; }
 
 function draw(r) {
   here = r; poked = {};
+  const spy = trail; trail = false;
   document.body.classList.toggle('jail', !!r?.jail);
   document.body.classList.remove('lit');
   $('#outside').hidden = !!r;
@@ -57,8 +58,8 @@ function draw(r) {
   $('#things').innerHTML = r.things.map((t, i) => `<button data-poke="${i}">${esc(t.name)}</button>`).join('');
   $('#stage').innerHTML = `<img src="${src(r.id)}" alt="${esc(r.alt)}">`
     + r.things.map((t, i) => { const [x, y, w, h] = t.at; return `<button class="spot" data-poke="${i}" aria-label="${esc(t.name)}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;--dot:${t.dot || 50}%"></button>`; }).join('')
-    + (r.eyes && Math.random() < .5 ? `<button class="eyes" aria-label="Something in the dark" style="left:${r.eyes[0]}%;top:${r.eyes[1]}%"></button>` : '');
-  say(r.hello);
+    + (r.eyes && (spy || Math.random() < .5) ? `<button class="eyes" aria-label="Something in the dark" style="left:${r.eyes[0]}%;top:${r.eyes[1]}%"></button>` : '');
+  say(spy ? 'Somebody was just here. Look for the eyes in the dark.' : r.hello);
   const i = ROOMS.indexOf(r), up = ROOMS[i - 1], down = ROOMS[i + 1];
   warm(up?.id); warm(down?.id);
   for (const [b, to, word] of [[$('#up'), up, 'Up'], [$('#down'), down, 'Down']]) {
@@ -109,7 +110,7 @@ const asked = {};
 const rows = o => Object.entries(o).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
 const badge = (p, o = {}) => `<header>${esc(o.head || 'AR5 Tower')}</header>
   <div class="top">${face(p, p.name)}<div><h3>${esc(p.name)}</h3><p>${esc(p.role)}</p></div></div>
-  <dl>${rows(p.file)}</dl><p class="note">${esc(p.note)}</p>${p.room ? `<button data-go="${p.room}">${esc(o.go || 'Take me there')}</button>` : ''}`;
+  <dl>${rows(p.file)}</dl><p class="note">${esc(p.note)}</p>${p.room ? `<button data-go="${p.room}"${o.trail ? ' data-trail' : ''}>${esc(o.go || 'Take me there')}</button>` : ''}`;
 
 function openCard(name) {
   const d = $('#card');
@@ -133,9 +134,9 @@ function lookup(raw) {
     return shake($('#card'));
   }
   if (key === 'nikell' && n < 3)
-    return print(n === 1 ? '<p class="note">No such employee.</p><p class="sub">There has never been a Nikell at this company.</p>'
-      : '<p class="note">Stop asking.</p><p class="sub">This is your last warning.</p>', 'none');
-  if (key === 'nikell') return print(badge({ ...p, room: pick(ROOMS.filter(r => !r.jail)).id }, { head: 'You did not see this', go: 'Follow the trail' }));
+    return print(n === 1 ? '<p class="note">No such employee.</p><p class="sub">There has never been a N█k█ll at this company. That name is not redacted. Definitely do not search it again.</p>'
+      : '<p class="note">Stop asking.</p><p class="sub">This is your last warning. One more search and you will see something you cannot unsee.</p>', 'none glitch');
+  if (key === 'nikell') return print(badge({ ...p, room: pick(ROOMS.filter(r => r.eyes && r !== here)).id }, { head: 'You did not see this', go: 'Follow the trail', trail: true }));
   if (key === 'ron' && n === 1) {
     const you = { name: 'You', role: 'Newest row in Ron’s database', room: 'data', note: 'Ron’s pipeline added you the second you walked in. Look Ron up again if you want the real badge.',
       file: { Added: new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }), Screen: `${innerWidth} by ${innerHeight}`, 'Data quality': 'Poor', 'Next move': 'Looking up Ron' } };
@@ -162,7 +163,7 @@ $('#out').onclick = () => { location.hash = 'outside'; };
 addEventListener('click', e => {
   const b = e.target.closest('[data-go],[data-poke],.eyes');
   if (!b) return;
-  if (b.dataset.go) { if ($('#card').open) $('#card').close(); go(b.dataset.go); }
+  if (b.dataset.go) { if ($('#card').open) $('#card').close(); trail = 'trail' in b.dataset; go(b.dataset.go); }
   else if (b.dataset.poke) poke(+b.dataset.poke);
   else { b.remove(); say(pick(NIKELL)); }
 });
