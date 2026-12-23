@@ -66,16 +66,22 @@ const PEOPLE = {
     note: 'The one thing everybody in the tower agrees on.'
   },
   daniel: {
-    name: 'Daniel Jones', role: 'Resident of Cell 1', room: 'prison', jail: true,
+    name: 'Daniel Jones', role: 'Resident of Cell 1', room: 'prison', jail: true, photo: 'daniel.webp',
     file: { Crime: 'Wearing the Shoe', Released: 'By the Colts', Detained: 'By us', 'Escape attempts': '1. Tripped.' },
     note: 'Bottom bunk. Did not get to choose.'
+  },
+  blaine: {
+    name: 'Blaine', role: 'Prison Security Guard', room: 'prison', photo: 'blaine.webp',
+    file: { Post: 'Cell 1, both sides of the bars', Clearance: 'The keys, all of them', Smiles: '0 on shift', 'Takes heard': 'Every single one' },
+    note: 'Has listened to Undisputed for three straight shifts. Has not blinked. Has not laughed.'
   }
 };
 
 const ALIASES = {
   ar: 'anthony', ar5: 'anthony', '5': 'anthony', richardson: 'anthony', tony: 'anthony', ant: 'anthony',
   'big o': 'bigo', big: 'bigo', o: 'bigo',
-  rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel'
+  rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel',
+  guard: 'blaine', security: 'blaine'
 };
 
 // Said when somebody clicks the pair of eyes that sometimes turns up in a room.
@@ -246,16 +252,18 @@ const ROOMS = [
   },
   {
     id: 'prison', floor: 'X', name: 'The prison', win: [91, 84, 9, 12], jail: true,
-    text: 'Not part of the tower, on purpose. One cell, two inmates, no visitors before you.',
-    alt: 'A red-lit concrete cell seen through the bars: Daniel Jones in a number 17 jersey sitting glumly on a bottom bunk next to a cracked phone, and a cartoon inmate in an orange jumpsuit, chained to a football, shouting and waving a foam finger that says Bench AR. A spare 17 jersey hangs on the wall under a barred window facing the tower',
-    hello: 'Undisputed: “Finally, a visitor.” Daniel: “They are here to laugh.”',
+    text: 'Not part of the tower, on purpose. One cell, two inmates, one guard, no visitors before you.',
+    alt: 'A red-lit prison cell seen from the corridor. Blaine, a security guard in a navy uniform and a SECURITY cap, stands in front of the bars with his arms crossed and a stern face, keys and a baton on his belt. Behind the bars, Daniel Jones in a number 17 jersey sits glumly on a bottom bunk next to a cracked phone, a cartoon inmate in an orange jumpsuit, chained to a football, waves a foam finger that says Bench AR, and a spare 17 jersey hangs on the wall beside a barred window facing the tower',
+    hello: 'Blaine: “Visiting hours are five minutes.” Undisputed: “Finally, a visitor.” Daniel: “They are here to laugh.”',
     things: [
-      { name: 'Listen in', at: [60, 32, 23, 60], say: ['Daniel: “I started here, you know.” Undisputed: “Actually,” Daniel: “Please do not.”', 'Undisputed: “Debate me.” Daniel: “I live with you.”', 'Undisputed: “I have a thread about this.” Daniel: “Guard. Guard!”', 'Daniel: “What are you in for?” Undisputed: “Being right.” Everyone: “No.”', 'Undisputed: “They will miss me.” The tower, in the distance, throws a party.', 'He waves the foam finger. The foam finger looks embarrassed.'] },
-      { name: 'Jersey', at: [37, 31, 11, 26], say: ['Size: returned.', 'He asked if he could keep it. Nobody else had asked for it.'] },
-      { name: 'Phone', at: [12, 81, 11, 9], say: ['No signal. Undisputed is still drafting replies.', '214 unsent posts. All of them start with “Actually”.'] },
-      { name: 'Window', at: [50, 17, 18, 20], say: ['A perfect view of the tower. That is the punishment.', 'At night the AR sign lights up the whole cell. It cannot be turned off.'] },
-      { name: 'Toilet', at: [54.5, 54, 7, 25], say: ['Undisputed’s take archive.', 'It has better opinions than one of the inmates.'] },
-      { name: 'Ask for their release', at: [90, 58, 9, 38], shake: true, say: ['Denied.', 'Denied by HR, the CEO and the President. Big O laughed, which nobody had seen before.', 'A vote was held. It was the fastest vote in tower history.'] }
+      { name: 'Blaine', at: [38, 12, 19, 83], say: ['Blaine does not look at you. Blaine looks through you.', 'You ask how his day is going. He tells you that is not a visitor question.', 'Undisputed has been explaining the timeline to him for six hours. His face has not moved.', 'You try to make him smile. He writes your name down.', 'He checks the keys. All of them. Twice. Then he looks at you again.'] },
+      { name: 'Daniel', at: [14, 36, 16.5, 41], say: ['Daniel: “I started here, you know.” Blaine: “Sit down.” Daniel: “I am sitting.” Blaine: “Sit down more.”', 'Daniel: “What are you in for?” Undisputed: “Being right.” Blaine, without turning around: “No.”', 'Daniel: “Is there any chance of parole?” Blaine taps the keys. Daniel stops asking.'] },
+      { name: 'Listen in', at: [71, 29, 17, 43], say: ['Undisputed: “Debate me.” Blaine: “No.”', 'Undisputed: “I have a thread about this.” Daniel: “Guard. Guard!” Blaine: “I heard. I chose not to.”', 'Undisputed: “They will miss me.” The tower, in the distance, throws a party.', 'He waves the foam finger at Blaine. Blaine stares at the foam finger until it lowers itself.'] },
+      { name: 'Jersey', at: [30.5, 27, 7.5, 18], say: ['Size: returned.', 'He asked if he could keep it. Nobody else had asked for it.'] },
+      { name: 'Phone', at: [12, 62, 6.5, 6], say: ['No signal. Blaine made sure.', '214 unsent posts. All of them start with “Actually”.'] },
+      { name: 'Window', at: [54.5, 21, 14, 22], say: ['A perfect view of the tower. That is the punishment.', 'At night the AR sign lights up the whole cell. It cannot be turned off.'] },
+      { name: 'Toilet', at: [56.5, 47, 5.5, 18.5], say: ['Undisputed’s take archive.', 'It has better opinions than one of the inmates.'] },
+      { name: 'Ask for their release', at: [63, 44.5, 4.5, 9.5], shake: true, say: ['Blaine steps in front of the lock. Denied.', 'Denied by HR, the CEO and the President. Big O laughed, which nobody had seen before. Blaine did not.', 'A vote was held. It was the fastest vote in tower history.'] }
     ]
   }
 ];
