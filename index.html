@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The AR5 Tower</title>
+<meta name="claude:search" content="An explorable night-time skyscraper for Super Soldiers, fans of Anthony Richardson. Click lit windows on the tower or press elevator buttons to visit rooms, poke at things in them, look people up by first name in the Tower Directory, and visit the prison next door. Dark, blue neon and chrome. Also: fan site, point-and-click building, clickable tower.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Headquarters of the Super Soldiers. For the Shoe.">
+<meta name="theme-color" content="#04060d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="haze" aria-hidden="true"></div>
+
+<main id="outside">
+  <div class="side">
+    <h1>The AR5 Tower</h1>
+    <p>Headquarters of the Super Soldiers. Click a lit window, take the elevator, or find out who works here.</p>
+    <form class="lookup">
+      <label for="name1">Tower Directory</label>
+      <div><input id="name1" name="n" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a first name" maxlength="24"><button>Look up</button></div>
+    </form>
+    <nav id="panel" aria-label="Elevator"></nav>
+  </div>
+  <div class="view"><div id="tower"><img src="img/tower.webp" alt="The AR5 Tower at night, lit in blue, with a helipad near the top and a stadium-sized screen at street level" width="1280" height="1599"></div></div>
+</main>
+
+<main id="room" hidden>
+  <div class="side">
+    <button id="out" class="plain">Back outside</button>
+    <p id="floor"></p>
+    <h2 id="rname" tabindex="-1"></h2>
+    <p id="rtext"></p>
+    <div id="who"></div>
+    <div id="things"></div>
+    <div class="ride"><button id="up"></button><button id="down"></button></div>
+  </div>
+  <div class="view">
+    <div id="stage"></div>
+    <p id="say" aria-live="polite"></p>
+  </div>
+</main>
+
+<div id="lift" aria-hidden="true"><i></i><i></i><b></b></div>
+
+<dialog id="card" aria-label="Directory result">
+  <div id="badge"></div>
+  <form class="lookup">
+    <label for="name2">Look up someone else</label>
+    <div><input id="name2" name="n" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a first name" maxlength="24"><button>Look up</button></div>
+  </form>
+  <button id="shut" class="plain">Close directory</button>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

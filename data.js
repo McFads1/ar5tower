@@ -1,0 +1,261 @@
+// Everything the tower says. Edit this file to change jokes, add people or add rooms.
+//
+// Headshots: put a square picture in img/ and add photo: 'name.webp' to the person.
+// Rooms go top to bottom. win = where the window is on the tower picture,
+// at = where a thing is in the room picture (dot moves its marker down by that percent, to keep it off a face). Both are [left, top, width, height] in percent.
+
+const PEOPLE = {
+  anthony: {
+    name: 'Anthony', role: 'The reason there is a tower', room: 'suite', hidden: true,
+    file: { Number: '5', Clearance: 'All of it', Floor: 'All of them', Reports: 'To no one' },
+    note: 'Look outside. Every light in the building just came on.'
+  },
+  rachael: {
+    name: 'Rachael', role: 'CEO', room: 'ceo', photo: 'rachael.webp',
+    file: { Floor: '54', Clearance: 'Signs the clearances', Meetings: 'You will be told', 'Open door policy': 'It is a very heavy door' },
+    note: 'This search has been reported to the CEO’s office.'
+  },
+  hooyan: {
+    name: 'Hooyan', role: 'President', room: 'president', photo: 'hooyan.webp',
+    file: { Floor: '50', Clearance: 'Presidential', 'Term limit': 'Removed', 'Executive orders': 'Mostly lunch' },
+    note: 'All portraits of the President must be hung level. They are checked.'
+  },
+  taylor: {
+    name: 'Taylor', role: 'First Lady of the Tower', room: 'lounge', photo: 'taylor.webp',
+    file: { Floor: '45', Clearance: 'Never been asked for it', Entrance: 'Everyone stands', 'Best table': 'Already taken' },
+    note: 'The motorcade is three elevators long.'
+  },
+  antoine: {
+    name: 'Antoine', role: 'Anthony’s personal bodyguard', room: 'suite', photo: 'antoine.webp',
+    file: { Position: 'Within 3 feet of AR', Clearance: 'Wherever AR is', Blinks: '2 this season', 'Days off': 'Declined' },
+    note: 'Has never missed a block. Has never been introduced to a blitz that wanted to meet twice.'
+  },
+  ron: {
+    name: 'Ron', role: 'Data Engineering Director', room: 'data', photo: 'ron.webp',
+    file: { Floor: '25', Clearance: 'Read and write', 'Sample size': 'Every throw', 'Margin of error': 'Fired' },
+    note: 'Ron had you in a dashboard before you finished typing.'
+  },
+  fadi: {
+    name: 'Fadi', role: 'Spokesperson', room: 'press', photo: 'fadi.webp',
+    file: { Floor: '15', Clearance: 'On the record', 'Favorite phrase': 'Next question', 'Statements retracted': '0' },
+    note: 'Speaks for the tower. The tower has asked for a little less of it.'
+  },
+  evan: {
+    name: 'Evan', role: 'Head of HR', room: 'hr', photo: 'evan.webp',
+    file: { Floor: '4', Clearance: 'Knows what you posted', 'Complaints received': '5,017', 'Complaints resolved': 'Define resolved' },
+    note: 'Would like to see you. Bring nothing. Sit in the small chair.'
+  },
+  bigo: {
+    name: 'Big O', role: 'Security Dog', room: 'lobby', photo: 'bigo.webp',
+    file: { Post: 'The front door', Clearance: 'Decides yours', 'People who got past': '0', 'People who tried': '41' },
+    note: 'Has not looked away from the entrance since the building opened.'
+  },
+  key: {
+    name: 'Key', role: 'Enforcer', room: 'enforcement',
+    file: { Floor: 'Basement', Clearance: 'Has the keys', Warnings: 'One, and this was it', 'Open cases': 'None. They close.' },
+    note: 'Key already knows you looked.'
+  },
+  nikell: {
+    name: 'N█k█ll', role: 'Secret D█uble Ag█nt', hidden: true,
+    file: { Floor: 'Seen on several', Clearance: '█████', 'Works for': 'Us', 'Also works for': '█████ (also us?)' },
+    note: 'If found, act natural. You are not acting natural.'
+  },
+  undisputed: {
+    name: 'Undisputed', role: 'Resident of Cell 1', room: 'prison', jail: true, photo: 'undisputed.webp',
+    file: { Crime: 'The timeline', Sentence: 'Until further notice', Visitors: '0, ever', Appeals: 'Laughed at' },
+    note: 'The one thing everybody in the tower agrees on.'
+  },
+  daniel: {
+    name: 'Daniel Jones', role: 'Resident of Cell 1', room: 'prison', jail: true,
+    file: { Crime: 'Wearing the Shoe', Released: 'By the Colts', Detained: 'By us', 'Escape attempts': '1. Tripped.' },
+    note: 'Bottom bunk. Did not get to choose.'
+  }
+};
+
+const ALIASES = {
+  ar: 'anthony', ar5: 'anthony', '5': 'anthony', richardson: 'anthony', tony: 'anthony', ant: 'anthony',
+  'big o': 'bigo', big: 'bigo', o: 'bigo',
+  rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel'
+};
+
+// Said when somebody clicks the pair of eyes that sometimes turns up in a room.
+const NIKELL = ['Nobody was there.', 'That was a reflection. Of a person. Who does not work here.', 'You saw a plant.', 'The eyes have asked you to delete this.'];
+
+const ROOMS = [
+  {
+    id: 'helipad', floor: 'H', name: 'Helipad', win: [62, 24, 17, 8],
+    text: 'Arrivals, departures, and one parking spot nobody else is allowed to use.',
+    alt: 'A black helicopter with blue trim on the glowing rooftop landing pad',
+    hello: 'Windy. Hold on to your takes.',
+    things: [
+      { name: 'Helicopter', at: [41, 22, 40, 27], say: ['Fueled up and ready. It can fly 80 yards on its back foot.', 'The seat is already adjusted to 6 foot 4.', 'Please stop asking to sit in it.'] },
+      { name: 'Landing pad', at: [19, 52, 65, 20], say: ['Rated for 244 pounds of quarterback at full speed.', 'The scuff marks are from hurdling.'] },
+      { name: 'Skyline', at: [82, 14, 18, 30], say: ['You can see Lucas Oil Stadium from here. It can see us too.', 'Somewhere down there, someone is typing a bad take. Ron has it on a chart.'] }
+    ]
+  },
+  {
+    id: 'suite', floor: '55', name: 'AR’s suite', win: [33.5, 11, 7, 4.5], eyes: [80, 7],
+    text: 'Top of the tower. Antoine lets you look from the doorway.',
+    alt: 'Antoine in a black suit and earpiece guarding a velvet rope, with a penthouse bedroom and a spotlighted number 5 jersey behind',
+    hello: 'You are standing in the doorway. Stay there.',
+    things: [
+      { name: 'Jersey case', at: [62, 8, 11, 57], say: ['Do not touch the glass. You touched the glass.', 'It hums a little if you get close.'] },
+      { name: 'Antoine', at: [73, 10, 27, 88], dot: 46, say: ['“That is close enough.”', '“He is sleeping. You are whispering. Keep it that way.”', 'He said something into the earpiece. The elevator is now waiting for you.'] },
+      { name: 'Bed', at: [10, 37, 46, 20], say: ['King size. It was the only size considered.', 'Eight hours a night. The whole tower goes quiet for it.'] }
+    ]
+  },
+  {
+    id: 'ceo', floor: '54', name: 'CEO’s office', win: [43, 11.5, 14, 4], eyes: [92, 8],
+    text: 'Rachael runs the building from here. You do not have an appointment.',
+    alt: 'Rachael smiling from behind a huge marble desk with a red button under glass and a chess board, next to a framed photo of Anthony Richardson from behind, name and number 5 on the jersey',
+    hello: 'Rachael has been expecting you. That is not good news.',
+    things: [
+      { name: 'Red button', at: [20, 45, 22, 38], shake: true, say: ['You pressed it. Somewhere, a man was just fired.', 'You pressed it again. He was rehired and fired.', 'It is wired to nothing now. Rachael just likes to see who does it.'] },
+      { name: 'Chess board', at: [47, 44, 46, 26], say: ['Rachael is playing both sides and winning.', 'Mate in five. Of course it is five.'] },
+      { name: 'The photo', at: [65, 14.2, 21.7, 20.2], dot: 93, say: ['It faces the visitor chair. That is not an accident.', 'Rachael’s favorite view of him: walking up to the line like he already read the ending.', 'You asked who that is. The name is on the jersey. So is your exit.'] },
+      { name: 'Rachael', at: [37, 16, 24, 32], dot: 88, say: ['“You have thirty seconds. I started counting in the elevator.”', '“Great meeting.” There was no meeting.', '“Bench him? Security.” Big O is already in the doorway.'] }
+    ]
+  },
+  {
+    id: 'president', floor: '50', name: 'President’s office', win: [32.5, 38, 11, 5], eyes: [8, 24],
+    text: 'Hooyan’s office. Stand when the bell rings.',
+    alt: 'Hooyan in a black suit behind a marble desk with a red phone and a gold bell, between two flags with a 5 on them, under a framed photo of Anthony Richardson saluting',
+    hello: 'Please remain standing for the President.',
+    things: [
+      { name: 'Red phone', at: [27, 49, 14, 11], say: ['A direct line to the huddle.', 'It rang once. The caller said “let him throw it” and hung up. The caller was Hooyan.'] },
+      { name: 'Bell', at: [63, 51, 7, 9], shake: true, say: ['You rang the bell. The whole floor is now standing. Nobody knows why.', 'Twice means parade. The parade has been booked.'] },
+      { name: 'The portrait', at: [37, 3, 26, 26], dot: 4, say: ['You salute it. It is already saluting you.', 'Other presidents hang a picture of themselves. Hooyan hung the reason.', 'The frame is gold. The frame is also not the point.'] },
+      { name: 'Flag', at: [65.5, 5, 9, 47], dot: 86, say: ['The flag of the tower. One number. No further design was needed.', 'It is raised every morning at 5:05.'] },
+      { name: 'Hooyan', at: [41.5, 30, 18.5, 25], dot: 84, say: ['“I have reviewed your take. It has been vetoed.”', '“AR starts. That is not a prediction. That is an executive order.”', 'Hooyan nodded once. You have been dismissed.'] }
+    ]
+  },
+  {
+    id: 'lounge', floor: '45', name: 'Lounge', win: [32.5, 44, 8, 5], eyes: [83, 58],
+    text: 'Game day headquarters. The bar takes good takes as payment.',
+    alt: 'Taylor smiling from a stool at a blue neon bar with a neon 5 over the fireplace, Anthony Richardson celebrating on the big TV, and a potted plant with binoculars in it',
+    hello: 'First round is on Fadi. Fadi has not been told.',
+    things: [
+      { name: 'Taylor', at: [17, 20, 25, 78], dot: 42, say: ['“Sit anywhere. Not there.”', '“I heard your take from across the room. We all did.”', '“Drinks are on the house. I am the house.”'] },
+      { name: 'Bar', at: [3, 13, 14, 34], say: ['House special: the Deep Ball. It takes a while to come down.', 'No, we do not serve checkdowns.', 'Your tab says 4 for 17. That is not a price, it is a memory. Pay up.'] },
+      { name: 'Potted plant', at: [73, 25, 19, 17], say: ['It is a plant.', 'It is still a plant. It leaned in, but it is a plant.', 'The plant would like you to talk about something else.'] },
+      { name: 'The TV', at: [44.8, 26.2, 20.6, 15.2], dot: 95, say: ['It gets one channel. Nobody has asked for the remote.', 'The sound is off. You can still hear him.', 'Someone tried to put on another game. We do not talk about someone.'] },
+      { name: 'Neon 5', at: [34.8, 25.2, 4.4, 10], dot: 2, say: ['It is always 5 o’clock in here.', 'The bill for this sign is enormous. HR filed the complaint. You know where that went.'] },
+      { name: 'Fireplace', at: [33.5, 36, 7.5, 7], say: ['Fueled entirely by printed-out bust takes.', 'Someone put a mock draft in there. It went up fast.'] }
+    ]
+  },
+  {
+    id: 'theater', floor: '40', name: 'Theater', win: [32.5, 50, 6, 5], eyes: [5, 45],
+    text: 'One film. He has not come down yet.',
+    alt: 'Rows of black leather recliners facing a giant screen showing a glowing 5 and Anthony Richardson leaping in the end zone with the ball held high',
+    hello: 'Now showing: the leap. Again.',
+    things: [
+      { name: 'Screen', at: [24, 21, 52, 35], say: ['He is still in the air. He took off on Tuesday.', 'All-22, all night, all 5.', 'Critics call it “a lot of the same touchdown.” Critics are not allowed back.'] },
+      { name: 'Popcorn', at: [80.5, 36, 12, 26], say: ['Free for Super Soldiers. Eleven dollars for everyone else.', 'Extra butter. The receivers have been warned.'] },
+      { name: 'Best seat', at: [70, 69, 30, 31], say: ['Reserved for AR. It reclines further than you are comfortable with.', 'You sat in it for one second. Antoine has written it down.'] }
+    ]
+  },
+  {
+    id: 'pool', floor: '35', name: 'Pool and spa', win: [48, 40, 9, 7], eyes: [64, 25],
+    text: 'Recovery floor. Cold tubs, warm lights, no doubters in the water.',
+    alt: 'An indoor pool with blue lights, a waterfall wall, a horseshoe-shaped float, AR towels and a giant 5 glowing on the pool floor',
+    hello: 'No running. Unless it is a designed run.',
+    things: [
+      { name: 'Horseshoe float', at: [57, 49, 21, 13], say: ['Good luck floats.', 'Weight limit: one horse.'] },
+      { name: 'The 5', at: [70.6, 59.2, 24.7, 16.6], dot: 99, say: ['It is painted on the bottom. It is still the deepest ball in the building.', 'You can see it from the helipad. That was the whole budget.', 'Swim over it once for luck. Twice is showing off.'] },
+      { name: 'AR towels', at: [14.2, 48.4, 7.8, 11.3], say: ['Take one. Kidding. Put it back.', 'They come out of the dryer already warm on AR.'] },
+      { name: 'Ice bath', at: [3.5, 63, 42, 35], say: ['34 degrees. AR calls it lukewarm.', 'Big O does an hour in it and does not blink.'] },
+      { name: 'Waterfall', at: [26, 21, 17, 29], say: ['There is no secret room behind the waterfall.', 'Please stop checking behind the waterfall.'] }
+    ]
+  },
+  {
+    id: 'field', floor: '30', name: 'Indoor field', win: [32, 67, 19, 7], eyes: [57, 22],
+    text: '120 yards of turf on the thirtieth floor. The people on twenty-nine have complained.',
+    alt: 'A full indoor football field with a big 5 at midfield and a hole burned through a target net',
+    hello: 'The far windows are replaced weekly.',
+    things: [
+      { name: 'Target net', at: [71, 29, 25, 37], say: ['The hole is still smoking.', 'They stopped using nets. This one is a monument.'] },
+      { name: 'Midfield', at: [31, 50, 33, 11], say: ['Painted by hand. All of it. Just the 5 took a year.', 'Wipe your feet before you step on the 5.'] },
+      { name: 'Ball', at: [54.5, 68, 9, 20], shake: true, say: ['You threw it 23 yards. It is fine. Everybody starts somewhere.', 'You threw it out of the tower. Ron logged it as a completion.', 'Evan needs a word about the window.'] }
+    ]
+  },
+  {
+    id: 'data', floor: '25', name: 'Data room', win: [49, 50, 7, 6],
+    text: 'Ron turns every snap into a chart. Every chart says start AR.',
+    alt: 'A blue data center with three giant screens, a wall of servers, and Ron thinking behind a marble desk',
+    hello: 'Do not unplug anything. Do not even look at the plugs.',
+    things: [
+      { name: 'The chart', at: [40, 25, 20.5, 18], say: ['It only goes up. Ron did not draw it.', 'The line is about to leave the building.', 'You asked what it measures. Ron said “yes.”'] },
+      { name: 'The big screen', at: [61, 25, 22, 17], dot: 82, say: ['Every throw, from every angle, all day.', 'The screen saver is also AR.'] },
+      { name: 'Servers', at: [90.5, 26, 9.5, 40], say: ['Every bad take ever posted, backed up three times.', 'Bad takes go in. Nothing comes out.', 'The warm one is just Undisputed’s replies.'] },
+      { name: 'Books', at: [40, 65, 8, 8.5], say: ['Four books. They all end with “start AR.”', 'The bottom one is there to make it four.'] },
+      { name: 'Ron', at: [51, 41, 21.5, 28], dot: 80, say: ['“I ran it 5 ways. Same answer.”', '“The data is in. It has been in since the draft.”', '“That is not an outlier. That is Anthony.”'] }
+    ]
+  },
+  {
+    id: 'press', floor: '15', name: 'Press room', win: [50, 59, 8, 6], eyes: [6, 30],
+    text: 'Fadi takes your questions here and gives them back.',
+    alt: 'Fadi smiling in a navy suit behind a chrome AR podium lined with microphones, facing rows of empty chairs',
+    hello: 'You raised your hand. Fadi called on an empty chair.',
+    things: [
+      { name: 'Fadi', at: [41.5, 21, 17.5, 26], dot: 80, say: ['“No further questions.” There had been no questions.', '“We do not comment on hypotheticals, and losing is a hypothetical.”', '“Is he him? He is. Next.”', '“I have read your tweet. I have read it to the group. We laughed.”', '“For the Shoe. That is the whole statement.”'] },
+      { name: 'Microphones', at: [35.8, 37, 5.6, 8.5], say: ['All these microphones. One of them is on.', 'You leaned in and said “testing.” It is already a headline.'] },
+      { name: 'Camera', at: [80, 38, 16, 36], say: ['It has been recording this whole time. You were great.', 'Ron has already made a chart of it.'] },
+      { name: 'Press seats', at: [0, 64, 32, 36], say: ['Every seat has a name on it. The national media seats are in the parking lot.', 'Somebody left a notebook. It just says “sorry” over and over.'] }
+    ]
+  },
+  {
+    id: 'hr', floor: '4', name: 'Human Resources', win: [63, 82, 20, 6], eyes: [7, 30],
+    text: 'Evan has your file open. It is thicker than you hoped.',
+    alt: 'Evan sitting unimpressed at a desk in a glass-walled office with a tall stack of complaint folders and a red complaints box that is a shredder, under a poster of Anthony Richardson saluting that says Respect the 5',
+    hello: 'Sit down. Not there.',
+    things: [
+      { name: 'Evan', at: [40, 30, 20, 27], dot: 82, say: ['“I am not mad. I am documenting.”', '“This is a safe space. It is also being recorded.”', '“Let us circle back to what you posted in Week 3.”'] },
+      { name: 'Complaints box', at: [66, 36, 14, 23], say: ['You filed a complaint. Brrrrrrrt.', 'You filed a complaint about the complaint box. Brrrrrrrt.', 'HR thanks you for your feedback, which no longer exists.'] },
+      { name: 'The poster', at: [63, 16.6, 17.4, 19.1], dot: 4, say: ['The entire employee handbook, on one page.', 'It used to say “teamwork.” Evan had it corrected.', 'You nodded at it. Good. That was the training.'] },
+      { name: 'Folders', at: [20, 2, 21, 57], shake: true, say: ['All of these are about Undisputed.', 'You moved one folder. It is structural. Please put it back.'] },
+      { name: 'Small chair', at: [43, 63, 15, 36], say: ['“So. Tell me about a time you doubted AR.”', '“And where do you see yourself in five years? Wrong. Five is taken.”', 'The chair is two inches lower than it was a minute ago.'] }
+    ]
+  },
+  {
+    id: 'lobby', floor: 'L', name: 'Lobby', win: [24, 77, 27, 8], eyes: [20, 37],
+    text: 'Everyone is welcome. Everyone also goes through Big O.',
+    alt: 'Big O standing guard with crossed arms in a black marble lobby with a chrome AR over the front desk, a blue staircase and a security gate',
+    hello: 'Welcome to the tower. Big O saw you coming from the parking lot.',
+    things: [
+      { name: 'Directory', at: [29, 53, 9, 8], open: true },
+      { name: 'Big O', at: [66, 20, 29, 78], dot: 44, say: ['“Name.” You gave your name. “No.”', 'Big O has not blinked since you walked in. You have blinked eleven times. Big O counted.', '“You are good.” You have never been prouder of anything.'] },
+      { name: 'Scanner', at: [8, 44, 11.5, 34], shake: true, say: ['It beeped. Big O looked at you. You confessed to something from 2019.', 'Step back. Go again. You are now carrying one fewer bad take.', 'It has never been wrong. Big O checks anyway.'] },
+      { name: 'Velvet rope', at: [19, 62, 8.5, 18], say: ['You stepped over it. You are back outside it. You did not see how.', 'The rope is decorative. Big O is the security.'] },
+      { name: 'The AR', at: [38, 29, 24, 23], say: ['Solid chrome. Polished every hour by people who volunteered.', 'You bowed a little. Everyone does.'] }
+    ]
+  },
+  {
+    id: 'enforcement', floor: 'B', name: 'Enforcement', win: [64, 90, 18, 7], eyes: [61, 64],
+    text: 'Key’s floor. If you were sent here, you know why.',
+    alt: 'A dark basement room with a vault door, a punching bag, a rack of number 5 jerseys and foam fingers, and one chair under a hanging lamp beside a framed photo of Anthony Richardson throwing',
+    hello: 'The door closed behind you. It does that.',
+    things: [
+      { name: 'Vault door', at: [6, 13, 29, 60], say: ['Behind this door: every deleted tweet.', 'You knocked. Something knocked back.'] },
+      { name: 'Punching bag', at: [38, 22, 9, 40], shake: true, say: ['It has a face drawn on it. You recognize the face.', 'The bag apologized.'] },
+      { name: 'The chair', at: [70, 49, 16, 30], say: ['“Say it. Say he is him.”', '“Good. Now say it like you mean it.”', '“You can go. Key will be in touch. Key is always in touch.”'] },
+      { name: 'Foam fingers', at: [51, 45, 22, 14], say: ['Four of them. Key only uses one.', 'Issued to staff for emergencies. Every first down is an emergency.'] },
+      { name: 'Jerseys', at: [51.7, 21, 19.4, 23.9], say: ['One size. It fits everyone who apologizes.', 'You leave wearing one. That is how we know it worked.'] },
+      { name: 'The photo', at: [74.3, 32, 11.1, 12.2], dot: 92, say: ['It hangs where you have to look at it. From the chair.', 'He is looking downfield. You are not even in his progression.'] },
+      { name: 'Keys', at: [86, 13, 13, 37], say: ['Every key in the tower, and one for your place.', 'That is where the name comes from. Do not ask a follow-up.'] }
+    ]
+  },
+  {
+    id: 'prison', floor: 'X', name: 'The prison', win: [91, 84, 9, 12], jail: true,
+    text: 'Not part of the tower, on purpose. One cell, two inmates, no visitors before you.',
+    alt: 'A red-lit concrete cell seen through the bars: Daniel Jones in a number 17 jersey sitting glumly on a bottom bunk next to a cracked phone, and a cartoon inmate in an orange jumpsuit, chained to a football, shouting and waving a foam finger that says Bench AR. A spare 17 jersey hangs on the wall under a barred window facing the tower',
+    hello: 'Undisputed: “Finally, a visitor.” Daniel: “They are here to laugh.”',
+    things: [
+      { name: 'Listen in', at: [60, 32, 23, 60], say: ['Daniel: “I started here, you know.” Undisputed: “Actually,” Daniel: “Please do not.”', 'Undisputed: “Debate me.” Daniel: “I live with you.”', 'Undisputed: “I have a thread about this.” Daniel: “Guard. Guard!”', 'Daniel: “What are you in for?” Undisputed: “Being right.” Everyone: “No.”', 'Undisputed: “They will miss me.” The tower, in the distance, throws a party.', 'He waves the foam finger. The foam finger looks embarrassed.'] },
+      { name: 'Jersey', at: [37, 31, 11, 26], say: ['Size: returned.', 'He asked if he could keep it. Nobody else had asked for it.'] },
+      { name: 'Phone', at: [12, 81, 11, 9], say: ['No signal. Undisputed is still drafting replies.', '214 unsent posts. All of them start with “Actually”.'] },
+      { name: 'Window', at: [50, 17, 18, 20], say: ['A perfect view of the tower. That is the punishment.', 'At night the AR sign lights up the whole cell. It cannot be turned off.'] },
+      { name: 'Toilet', at: [54.5, 54, 7, 25], say: ['Undisputed’s take archive.', 'It has better opinions than one of the inmates.'] },
+      { name: 'Ask for their release', at: [90, 58, 9, 38], shake: true, say: ['Denied.', 'Denied by HR, the CEO and the President. Big O laughed, which nobody had seen before.', 'A vote was held. It was the fastest vote in tower history.'] }
+    ]
+  }
+];
