@@ -212,20 +212,22 @@ const ROOMS = [
     ]
   },
   {
-    id: 'ops', floor: '20', name: 'Operations', win: [58, 66.5, 5.5, 8], eyes: [6, 8],
+    id: 'ops', floor: '20', name: 'Operations', win: [58, 66.5, 5.5, 8], eyes: [6, 11],
     text: 'Clyde keeps the tower running. Every elevator, every flight and every win goes through this room first.',
-    alt: 'Clyde in a black OPS polo and headset holding a tablet in a blue-lit operations center, with a neon sign reading Who did you help win today, an elevator diagram of the tower, an Air 5 cleared for takeoff screen, a Bad Takes Intercepted 5,555 counter, a clock at 5:55 and a number 5 mug',
+    alt: 'A huge round blue-lit operations center with Clyde in a black OPS polo standing at the curved control console holding a tablet, with a neon sign reading Who did you help win today, an elevator diagram of the tower, an Air 5 cleared for takeoff screen, a Bad Takes Intercepted 5,555 counter, a clock at 5:55, a number 5 mug, empty workstations and windows over the night skyline',
     hello: '“Who did you help win today?” Clyde is waiting for an answer.',
     things: [
-      { name: 'Clyde', at: [37, 3, 28, 97], dot: 60, say: ['“Who did you help win today?” You said “me.” Wrong answer.', '“Elevators run on time. Air 5 runs early. AR runs a 4.43.”', '“I do not have problems. I have operations.”', '“Big O on the door, Blaine on the cell, Nick in the air. Everybody is where they are supposed to be. Except you.”', '“Every play in this building ends the same way. Number 5 wins.”'] },
-      { name: 'The sign', at: [1.5, 17, 15, 28], dot: 96, say: ['Clyde asks everybody. Every morning. Even the elevator.', 'Wrong answers get reassigned to the prison. Blaine has the paperwork.'] },
-      { name: 'Elevators', at: [18, 17.5, 16, 44], say: ['Every elevator in the building, live. The one going to 55 never waits.', 'Clyde can stop any car between floors. He has. Ask Undisputed.'] },
-      { name: 'Air 5', at: [18, 2.5, 19, 16], dot: 88, say: ['Nick is cleared. Nick is always cleared.', 'Flight plan: the tower, the stadium, the end zone.'] },
-      { name: 'Bad takes', at: [65, 8, 18.5, 17.5], dot: 92, say: ['It went up by one while you read this.', 'Intercepted, logged and sent down to Ron. Most of them come from Cell 1.'] },
-      { name: 'Cameras', at: [64.5, 27, 18.5, 21.5], say: ['Every hallway on every floor. One camera only shows a coat. It is fine. It is one of ours.', 'You are on camera 6. Wave.'] },
-      { name: 'Clock', at: [87, 9, 12, 11.5], say: ['It has said 5:55 since the tower opened. Clyde says it is right.', 'Shift starts at 5:55. Shift ends when AR says.'] },
-      { name: 'Mug', at: [76.8, 70, 6.5, 11], say: ['Coffee, black, in the number 5 mug. Do not touch the mug.', 'You touched the mug. Clyde saw it on camera 6.'] },
-      { name: 'Control board', at: [84, 62.5, 16, 16], shake: true, say: ['You flipped a switch. Every light in the tower blinked. Clyde did not look up.', 'That was the big red one. Every elevator is now express to 55.', '“Hands off the board.”'] }
+      { name: 'Clyde', at: [45.5, 40.5, 7, 30.5], dot: 70, say: ['“Who did you help win today?” You said “me.” Wrong answer.', '“Elevators run on time. Air 5 runs early. AR runs a 4.43.”', '“I do not have problems. I have operations.”', '“Big O on the door, Blaine on the cell, Nick in the air. Everybody is where they are supposed to be. Except you.”', '“Every play in this building ends the same way. Number 5 wins.”'] },
+      { name: 'The sign', at: [0.3, 18.5, 13, 23.5], dot: 96, say: ['Clyde asks everybody. Every morning. Even the elevator.', 'Wrong answers get reassigned to the prison. Blaine has the paperwork.'] },
+      { name: 'Elevators', at: [17, 22, 12, 27], say: ['Every elevator in the building, live. The one going to 55 never waits.', 'Clyde can stop any car between floors. He has. Ask Undisputed.'] },
+      { name: 'Air 5', at: [30.3, 25, 20.5, 11], dot: 88, say: ['Nick is cleared. Nick is always cleared.', 'Flight plan: the tower, the stadium, the end zone.'] },
+      { name: 'Bad takes', at: [52, 25, 17, 11], dot: 92, say: ['It went up by one while you read this.', 'Intercepted, logged and sent down to Ron. Most of them come from Cell 1.'] },
+      { name: 'Cameras', at: [53, 36.6, 16, 11.5], say: ['Every hallway on every floor. One camera only shows a coat. It is fine. It is one of ours.', 'You are on camera 6. Wave.'] },
+      { name: 'Clock', at: [71.6, 26, 9.8, 8], say: ['It has said 5:55 since the tower opened. Clyde says it is right.', 'Shift starts at 5:55. Shift ends when AR says.'] },
+      { name: 'Mug', at: [59.5, 54, 4.5, 6], say: ['Coffee, black, in the number 5 mug. Do not touch the mug.', 'You touched the mug. Clyde saw it on camera 6.'] },
+      { name: 'Control board', at: [64.5, 53, 7, 6], shake: true, say: ['You flipped a switch. Every light in the tower blinked. Clyde did not look up.', 'That was the big red one. Every elevator is now express to 55.', '“Hands off the board.”'] },
+      { name: 'Windows', at: [83, 17.5, 17, 31], say: ['Clyde can see the stadium from here. He checks on it every hour in case AR needs it.', 'You can see the helipad lights from here. Nick just waved. Or that was a star.'] },
+      { name: 'Empty desks', at: [6, 49, 10, 9], say: ['Every desk has a name on it. Clyde runs all of them himself.', 'One chair is always warm. Nobody has ever seen who sits there.'] }
     ]
   },
   {
