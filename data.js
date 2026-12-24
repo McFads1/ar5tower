@@ -30,6 +30,11 @@ const PEOPLE = {
     file: { Position: 'Within 3 feet of AR', Clearance: 'Wherever AR is', Blinks: '2 this season', 'Days off': 'Declined' },
     note: 'Has never missed a block. Has never been introduced to a blitz that wanted to meet twice.'
   },
+  clyde: {
+    name: 'Clyde', role: 'Director of Operations', room: 'ops', photo: 'clyde.webp',
+    file: { Floor: '20', Clearance: 'Every floor, every door', 'Morning question': 'Who did you help win today?', Downtime: '0 minutes' },
+    note: 'If something in the tower works, Clyde did that. If something broke, Clyde fixed it before you noticed.'
+  },
   ron: {
     name: 'Ron', role: 'Data Engineering Director', room: 'data', photo: 'ron.webp',
     file: { Floor: '25', Clearance: 'Read and write', 'Sample size': 'Every throw', 'Margin of error': 'Fired' },
@@ -87,7 +92,8 @@ const ALIASES = {
   'big o': 'bigo', big: 'bigo', o: 'bigo',
   rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel',
   guard: 'blaine', security: 'blaine',
-  lee: 'nick', nicholas: 'nick', pilot: 'nick'
+  lee: 'nick', nicholas: 'nick', pilot: 'nick',
+  ops: 'clyde', operations: 'clyde'
 };
 
 // Said when somebody clicks the pair of eyes that sometimes turns up in a room.
@@ -203,6 +209,23 @@ const ROOMS = [
       { name: 'Servers', at: [90.5, 26, 9.5, 40], say: ['Every bad take ever posted, backed up three times.', 'Bad takes go in. Nothing comes out.', 'The warm one is just Undisputed’s replies.'] },
       { name: 'Books', at: [40, 65, 8, 8.5], say: ['Four books. They all end with “start AR.”', 'The bottom one is there to make it four.'] },
       { name: 'Ron', at: [51, 41, 21.5, 28], dot: 80, say: ['“I ran it 5 ways. Same answer.”', '“The data is in. It has been in since the draft.”', '“That is not an outlier. That is Anthony.”'] }
+    ]
+  },
+  {
+    id: 'ops', floor: '20', name: 'Operations', win: [58, 66.5, 5.5, 8], eyes: [6, 8],
+    text: 'Clyde keeps the tower running. Every elevator, every flight and every win goes through this room first.',
+    alt: 'Clyde in a black OPS polo and headset holding a tablet in a blue-lit operations center, with a neon sign reading Who did you help win today, an elevator diagram of the tower, an Air 5 cleared for takeoff screen, a Bad Takes Intercepted 5,555 counter, a clock at 5:55 and a number 5 mug',
+    hello: '“Who did you help win today?” Clyde is waiting for an answer.',
+    things: [
+      { name: 'Clyde', at: [37, 3, 28, 97], dot: 60, say: ['“Who did you help win today?” You said “me.” Wrong answer.', '“Elevators run on time. Air 5 runs early. AR runs a 4.43.”', '“I do not have problems. I have operations.”', '“Big O on the door, Blaine on the cell, Nick in the air. Everybody is where they are supposed to be. Except you.”', '“Every play in this building ends the same way. Number 5 wins.”'] },
+      { name: 'The sign', at: [1.5, 17, 15, 28], dot: 96, say: ['Clyde asks everybody. Every morning. Even the elevator.', 'Wrong answers get reassigned to the prison. Blaine has the paperwork.'] },
+      { name: 'Elevators', at: [18, 17.5, 16, 44], say: ['Every elevator in the building, live. The one going to 55 never waits.', 'Clyde can stop any car between floors. He has. Ask Undisputed.'] },
+      { name: 'Air 5', at: [18, 2.5, 19, 16], dot: 88, say: ['Nick is cleared. Nick is always cleared.', 'Flight plan: the tower, the stadium, the end zone.'] },
+      { name: 'Bad takes', at: [65, 8, 18.5, 17.5], dot: 92, say: ['It went up by one while you read this.', 'Intercepted, logged and sent down to Ron. Most of them come from Cell 1.'] },
+      { name: 'Cameras', at: [64.5, 27, 18.5, 21.5], say: ['Every hallway on every floor. One camera only shows a coat. It is fine. It is one of ours.', 'You are on camera 6. Wave.'] },
+      { name: 'Clock', at: [87, 9, 12, 11.5], say: ['It has said 5:55 since the tower opened. Clyde says it is right.', 'Shift starts at 5:55. Shift ends when AR says.'] },
+      { name: 'Mug', at: [76.8, 70, 6.5, 11], say: ['Coffee, black, in the number 5 mug. Do not touch the mug.', 'You touched the mug. Clyde saw it on camera 6.'] },
+      { name: 'Control board', at: [84, 62.5, 16, 16], shake: true, say: ['You flipped a switch. Every light in the tower blinked. Clyde did not look up.', 'That was the big red one. Every elevator is now express to 55.', '“Hands off the board.”'] }
     ]
   },
   {
