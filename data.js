@@ -35,6 +35,11 @@ const PEOPLE = {
     file: { Floor: '20', Clearance: 'Every floor, every door', 'Morning question': 'Who did you help win today?', Downtime: '0 minutes' },
     note: 'If something in the tower works, Clyde did that. If something broke, Clyde fixed it before you noticed.'
   },
+  rond: {
+    name: 'Ron’D', role: 'Recovery Coach', room: 'pool', photo: 'rond.webp',
+    file: { Floor: '35', Clearance: 'Pool deck, ice bath, the good towels', 'Ice bath record': '5 hours, 5 minutes', Stopwatch: 'Has never been stopped' },
+    note: 'Keeps AR fresh for Sunday. Keeps everyone else in the ice bath until they apologize.'
+  },
   ron: {
     name: 'Ron', role: 'Data Engineering Director', room: 'data', photo: 'ron.webp',
     file: { Floor: '25', Clearance: 'Read and write', 'Sample size': 'Every throw', 'Margin of error': 'Fired' },
@@ -93,7 +98,8 @@ const ALIASES = {
   rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel',
   guard: 'blaine', security: 'blaine',
   lee: 'nick', nicholas: 'nick', pilot: 'nick',
-  ops: 'clyde', operations: 'clyde'
+  ops: 'clyde', operations: 'clyde',
+  'ron d': 'rond', recovery: 'rond', coach: 'rond'
 };
 
 // Said when somebody clicks the pair of eyes that sometimes turns up in a room.
@@ -176,15 +182,16 @@ const ROOMS = [
   },
   {
     id: 'pool', floor: '35', name: 'Pool and spa', win: [48, 40, 9, 7], eyes: [64, 25],
-    text: 'Recovery floor. Cold tubs, warm lights, no doubters in the water.',
-    alt: 'An indoor pool with blue lights, a waterfall wall, a horseshoe-shaped float, AR towels and a giant 5 glowing on the pool floor',
+    text: 'Recovery floor. Ron’D runs it: cold tubs, warm lights, no doubters in the water.',
+    alt: 'Ron’D smiling in a royal blue RECOVERY quarter-zip with a towel on his shoulder, a stopwatch and a foam roller, beside an indoor pool with blue lights, a waterfall wall, a horseshoe-shaped float, AR towels and a giant 5 glowing on the pool floor',
     hello: 'No running. Unless it is a designed run.',
     things: [
-      { name: 'Horseshoe float', at: [57, 49, 21, 13], say: ['Good luck floats.', 'Weight limit: one horse.'] },
+      { name: 'Ron’D', at: [39.5, 32.7, 25.5, 67.3], dot: 55, say: ['“Ice bath first. Then the foam roller. Then you can talk about AR.”', '“His arm is not sore. The ball is sore.”', '“I time everything. AR ran a 4.43. My lunch break is 4.43.”', '“Hydrate. Stretch. Stop reading the comments.”', '“Recovery is a mindset. The mindset is: he is him.”'] },
+      { name: 'Horseshoe float', at: [65, 49.8, 12.6, 12.2], say: ['Good luck floats.', 'Weight limit: one horse.'] },
       { name: 'The 5', at: [70.6, 59.2, 24.7, 16.6], dot: 99, say: ['It is painted on the bottom. It is still the deepest ball in the building.', 'You can see it from the helipad. That was the whole budget.', 'Swim over it once for luck. Twice is showing off.'] },
       { name: 'AR towels', at: [14.2, 48.4, 7.8, 11.3], say: ['Take one. Kidding. Put it back.', 'They come out of the dryer already warm on AR.'] },
-      { name: 'Ice bath', at: [3.5, 63, 42, 35], say: ['34 degrees. AR calls it lukewarm.', 'Big O does an hour in it and does not blink.'] },
-      { name: 'Waterfall', at: [26, 21, 17, 29], say: ['There is no secret room behind the waterfall.', 'Please stop checking behind the waterfall.'] }
+      { name: 'Ice bath', at: [3.5, 63, 36, 35], say: ['34 degrees. AR calls it lukewarm.', 'Big O does an hour in it and does not blink.'] },
+      { name: 'Waterfall', at: [26, 21, 13.5, 29], say: ['There is no secret room behind the waterfall.', 'Please stop checking behind the waterfall.'] }
     ]
   },
   {
