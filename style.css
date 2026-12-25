@@ -154,3 +154,17 @@ dialog::backdrop{background:#02040acc}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #who:empty{display:none}
+/* the tower song: small pill in the bottom right corner */
+#music{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border:1px solid var(--edge);border-radius:999px;background:#050a18e6;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#music[hidden]{display:none}
+#mute{min-height:0;width:38px;height:38px;padding:0;border-radius:50%;display:grid;place-items:center;background:#16213d;color:var(--ink)}
+#music.live #mute{background:var(--blue)}
+#vol{width:84px;accent-color:var(--blue);margin:0}
+#vol[hidden]{display:none}
+#music a{color:var(--soft);font-size:13px;text-decoration:none;white-space:nowrap}
+#music a:hover{color:var(--ink)}
+@media(max-width:880px){
+ #music{padding-right:10px}
+ #music a{display:none}
+ body{padding-bottom:64px}
+}
