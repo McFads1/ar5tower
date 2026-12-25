@@ -35,6 +35,11 @@ const PEOPLE = {
     file: { Floor: '20', Clearance: 'Every floor, every door', 'Morning question': 'Who did you help win today?', Downtime: '0 minutes' },
     note: 'If something in the tower works, Clyde did that. If something broke, Clyde fixed it before you noticed.'
   },
+  deshawn: {
+    name: 'DeShawn', role: 'Director of Social Media', room: 'social', photo: 'deshawn.webp',
+    file: { Floor: '10', Clearance: 'Every account, every password', 'Posts today': '55 and counting', 'Screen time': 'Yes' },
+    note: 'Already posted about this search. It is doing numbers.'
+  },
   rond: {
     name: 'Ron’D', role: 'Recovery Coach', room: 'pool', photo: 'rond.webp',
     file: { Floor: '35', Clearance: 'Pool deck, ice bath, the good towels', 'Ice bath record': '5 hours, 5 minutes', Stopwatch: 'Has never been stopped' },
@@ -99,7 +104,8 @@ const ALIASES = {
   guard: 'blaine', security: 'blaine',
   lee: 'nick', nicholas: 'nick', pilot: 'nick',
   ops: 'clyde', operations: 'clyde',
-  'ron d': 'rond', recovery: 'rond', coach: 'rond'
+  'ron d': 'rond', recovery: 'rond', coach: 'rond',
+  deshaun: 'deshawn', dashawn: 'deshawn', shawn: 'deshawn', social: 'deshawn', media: 'deshawn'
 };
 
 // Said when somebody clicks the pair of eyes that sometimes turns up in a room.
@@ -247,6 +253,26 @@ const ROOMS = [
       { name: 'Microphones', at: [35.8, 37, 5.6, 8.5], say: ['All these microphones. One of them is on.', 'You leaned in and said “testing.” It is already a headline.'] },
       { name: 'Camera', at: [80, 38, 16, 36], say: ['It has been recording this whole time. You were great.', 'Ron has already made a chart of it.'] },
       { name: 'Press seats', at: [0, 64, 32, 36], say: ['Every seat has a name on it. The national media seats are in the parking lot.', 'Somebody left a notebook. It just says “sorry” over and over.'] }
+    ]
+  },
+  {
+    id: 'social', floor: '10', name: 'Social Media', win: [51.5, 78, 11, 5.5], eyes: [80, 7],
+    text: 'DeShawn runs every account the tower has. If AR did it, it is already posted. If you said something, it is already screenshotted.',
+    alt: 'A blue-lit social media command room with DeShawn in a royal blue SOCIAL hoodie and gold chain holding up his phone, in front of a curved wall of screens reading #HEISHIM and 5,555,555 followers, a POST IT neon sign over a wall of phones covered in notifications, a ring light on a tripod, a framed number 5 jersey, a gaming chair with a 5 on it, a red RATIO button, an AR Tower floor 10 plaque and windows over the night skyline',
+    hello: 'DeShawn looked up from his phone for half a second. You are in his story now.',
+    things: [
+      { name: 'DeShawn', at: [36, 40, 26.5, 60], dot: 55, say: ['“Hold still. Okay, you are posted.”', '“Engagement is up 555 percent. I did not do anything. AR threw a ball.”', '“I do not argue with doubters. I quote tweet them and go to lunch.”', '“Your take has been screenshotted, archived and sent to Ron. Have a good day.”', '“Caption: he is him. That is the whole caption.”'] },
+      { name: 'Trending', at: [17, 18, 36, 22], dot: 80, say: ['Number 1 trending, every day since the tower opened. DeShawn says it is organic.', 'It was number 2 for four minutes once. DeShawn does not talk about those four minutes.'] },
+      { name: 'Followers', at: [53.5, 18, 27.5, 22], dot: 80, say: ['5,555,555 followers. One more and the number gets ugly, so DeShawn blocks someone.', 'Every follower is a real person. Most of them are Super Soldiers. One of them is Ron with 40 accounts.'] },
+      { name: 'POST IT', at: [3.3, 9, 11.6, 14], dot: 70, say: ['The only rule on this floor.', 'There used to be a second sign that said THINK FIRST. Nobody knows where it went.'] },
+      { name: 'Phone wall', at: [1.5, 23, 11.5, 52], say: ['Every phone is a different account. Every account is AR. Every notification is love.', 'One phone is just for replying “he is him.” It has never been put down.'] },
+      { name: 'Ring light', at: [13, 55, 8, 45], dot: 25, say: ['You stepped into the ring light. DeShawn went live. 80,000 people are watching you blink.', 'Good lighting is half the content. The other half is AR.'] },
+      { name: 'Jersey', at: [25.7, 47.5, 6.7, 15], say: ['Signed. Framed. Posted 5,555 times.', 'DeShawn posts a picture of it every Sunday at 5:55. It gets more likes every time.'] },
+      { name: 'Couch', at: [23, 63.5, 13, 11], say: ['The content couch. Nobody sits on it without a caption.', 'Big O took a nap here once. DeShawn got 2 million views out of it.'] },
+      { name: 'Plaque', at: [84, 16, 7.5, 31], say: ['Floor 10. Close enough to the street to hear the doubters. Far enough up to ignore them.'] },
+      { name: 'Chair', at: [79, 62.5, 9, 18], say: ['DeShawn has not sat in it since the tower opened. He posts standing up.', 'It spins. It also posts. Do not ask how.'] },
+      { name: 'RATIO', at: [88, 80, 12, 14], shake: true, say: ['You pressed it. A doubter somewhere just got ratioed. They will feel it tomorrow.', 'You pressed it again. They deleted the tweet.', '“That button is not a toy.” He pressed it too.'] },
+      { name: 'Windows', at: [92.5, 2, 7.5, 50], say: ['DeShawn can see the stadium lights from here. He has already posted them.', 'Somewhere out there, someone is typing a bad take. DeShawn can feel it.'] }
     ]
   },
   {
