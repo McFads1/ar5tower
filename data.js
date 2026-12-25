@@ -56,7 +56,7 @@ const PEOPLE = {
     note: 'Has not looked away from the entrance since the building opened.'
   },
   key: {
-    name: 'Key', role: 'Enforcer', room: 'enforcement',
+    name: 'Key', role: 'Enforcer', room: 'enforcement', photo: 'key.webp',
     file: { Floor: 'Basement', Clearance: 'Has the keys', Warnings: 'One, and this was it', 'Open cases': 'None. They close.' },
     note: 'Key already knows you looked.'
   },
@@ -270,15 +270,16 @@ const ROOMS = [
   },
   {
     id: 'enforcement', floor: 'B', name: 'Enforcement', win: [64, 90, 18, 7], eyes: [61, 64],
-    text: 'Key’s floor. If you were sent here, you know why.',
-    alt: 'A dark basement room with a vault door, a punching bag, a rack of number 5 jerseys and foam fingers, and one chair under a hanging lamp beside a framed photo of Anthony Richardson throwing',
+    text: 'Key’s floor. If you were sent here, you know why. Key is already waiting.',
+    alt: 'Key in a red backwards cap and black hoodie standing with his arms crossed and a ring of keys on his belt, in a dark basement room with a vault door, a punching bag, a rack of number 5 jerseys and foam fingers, and one chair under a hanging lamp beside a framed photo of Anthony Richardson throwing',
     hello: 'The door closed behind you. It does that.',
     things: [
+      { name: 'Key', at: [36, 37.6, 17, 62.4], dot: 50, say: ['“You know why you are here.”', '“You called him a bust in 2024. I have the screenshot. I have all the screenshots.”', '“Arms stay crossed until the apology is in writing.”', '“Every key on this ring opens a door. This one opens yours.”', '“I am not mad. I am just going to stand here until you say he is him.”'] },
       { name: 'Vault door', at: [6, 13, 29, 60], say: ['Behind this door: every deleted tweet.', 'You knocked. Something knocked back.'] },
-      { name: 'Punching bag', at: [38, 22, 9, 40], shake: true, say: ['It has a face drawn on it. You recognize the face.', 'The bag apologized.'] },
-      { name: 'The chair', at: [70, 49, 16, 30], say: ['“Say it. Say he is him.”', '“Good. Now say it like you mean it.”', '“You can go. Key will be in touch. Key is always in touch.”'] },
-      { name: 'Foam fingers', at: [51, 45, 22, 14], say: ['Four of them. Key only uses one.', 'Issued to staff for emergencies. Every first down is an emergency.'] },
-      { name: 'Jerseys', at: [51.7, 21, 19.4, 23.9], say: ['One size. It fits everyone who apologizes.', 'You leave wearing one. That is how we know it worked.'] },
+      { name: 'Punching bag', at: [38, 22, 9, 15.5], shake: true, say: ['It has a face drawn on it. You recognize the face.', 'The bag apologized.'] },
+      { name: 'The chair', at: [71, 50, 15, 29], say: ['“Say it. Say he is him.”', '“Good. Now say it like you mean it.”', '“You can go. Key will be in touch. Key is always in touch.”'] },
+      { name: 'Foam fingers', at: [54, 46, 16, 13], say: ['Four of them. Key only uses one.', 'Issued to staff for emergencies. Every first down is an emergency.'] },
+      { name: 'Jerseys', at: [53, 21, 18, 24], say: ['One size. It fits everyone who apologizes.', 'You leave wearing one. That is how we know it worked.'] },
       { name: 'The photo', at: [74.3, 32, 11.1, 12.2], dot: 92, say: ['It hangs where you have to look at it. From the chair.', 'He is looking downfield. You are not even in his progression.'] },
       { name: 'Keys', at: [86, 13, 13, 37], say: ['Every key in the tower, and one for your place.', 'That is where the name comes from. Do not ask a follow-up.'] }
     ]
