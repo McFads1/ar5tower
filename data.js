@@ -15,6 +15,11 @@ const PEOPLE = {
     file: { Floor: '54', Clearance: 'Signs the clearances', Meetings: 'You will be told', 'Open door policy': 'It is a very heavy door' },
     note: 'This search has been reported to the CEO’s office.'
   },
+  kurt: {
+    name: 'Kurt Warner', role: 'Honorary Super Soldier', room: 'ceo', photo: 'kurt.webp', honor: true,
+    file: { Status: 'Honorary', Clearance: 'Lifetime, every floor', Floor: 'Any of them', 'Wall of honor': 'CEO’s office, left wall' },
+    note: 'Had AR5’s back after the 5 interception game, when it was not popular. The tower does not forget who showed up.'
+  },
   hooyan: {
     name: 'Hooyan', role: 'President', room: 'president', photo: 'hooyan.webp',
     file: { Floor: '50', Clearance: 'Presidential', 'Term limit': 'Removed', 'Executive orders': 'Mostly lunch' },
@@ -104,6 +109,7 @@ const ALIASES = {
   guard: 'blaine', security: 'blaine',
   lee: 'nick', nicholas: 'nick', pilot: 'nick',
   ops: 'rachael', operations: 'rachael', ceo: 'clyde',
+  warner: 'kurt', 'kurt warner': 'kurt',
   'ron d': 'rond', recovery: 'rond', coach: 'rond',
   deshawn: 'dashawn', deshaun: 'dashawn', dashaun: 'dashawn', shawn: 'dashawn', social: 'dashawn', media: 'dashawn'
 };
@@ -139,9 +145,10 @@ const ROOMS = [
   {
     id: 'ceo', floor: '54', name: 'CEO’s office', win: [43, 11.5, 14, 4], eyes: [92, 8],
     text: 'Clyde runs the building from here. You do not have an appointment.',
-    alt: 'Clyde in a black suit smiling from his leather chair behind a huge marble desk with a red button under glass and a chess board, next to a framed photo of Anthony Richardson from behind, name and number 5 on the jersey',
+    alt: 'Clyde in a black suit smiling from his leather chair behind a huge marble desk, beside a gold-framed photo of Kurt Warner above a brass Honorary Super Soldier plaque, with a red button under glass and a chess board, next to a framed photo of Anthony Richardson from behind, name and number 5 on the jersey',
     hello: 'Clyde has been expecting you. That is not good news.',
     things: [
+      { name: 'Kurt Warner', at: [5.2, 4.5, 12.4, 40], dot: 80, say: ['Honorary Super Soldier. After the 5 interception game, he still had AR’s back. Clyde had this frame made the same night.', 'Lifetime clearance to every floor. Big O salutes the frame on his way in.', 'Clyde dusts this frame himself every morning, before he touches the chess board.', 'The only plaque in the building nobody had to earn twice.'] },
       { name: 'Red button', at: [20, 45, 22, 38], shake: true, say: ['You pressed it. Somewhere, a man was just fired.', 'You pressed it again. He was rehired and fired.', 'It is wired to nothing now. Clyde just likes to see who does it.'] },
       { name: 'Chess board', at: [50, 46, 43, 23], say: ['Clyde is playing both sides and winning.', 'Mate in five. Of course it is five.'] },
       { name: 'The photo', at: [65, 14.2, 21.7, 20.2], dot: 93, say: ['It faces the visitor chair. That is not an accident.', 'Clyde’s favorite view of him: walking up to the line like he already read the ending.', 'You asked who that is. The name is on the jersey. So is your exit.'] },

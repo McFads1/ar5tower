@@ -112,6 +112,11 @@ dialog::backdrop{background:#02040acc}
 #badge.red .top p,#badge.red dt{color:#ffb3b3}
 #badge.red .note{border-color:#6b2020}
 #badge.red button{background:#c42525}
+#badge.gold{background:linear-gradient(160deg,#fff7df,#f3e2b3)}
+#badge.gold header{background:linear-gradient(90deg,#8a6a1f,#d9b45a,#8a6a1f);color:#1d1404}
+#badge.gold .top p{color:#7a5a12}
+#badge.gold .note{border-color:#d8c08a}
+#badge.gold button{background:#8a6a1f}
 #badge.none{background:#0d1222;color:var(--ink)}
 #badge.none .note{border:0;font-size:22px;font-weight:650;padding:28px 18px 10px}
 #badge.none .sub{padding:0 18px 24px;color:var(--soft)}

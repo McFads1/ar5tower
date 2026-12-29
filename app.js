@@ -146,7 +146,7 @@ function lookup(raw) {
     try { history.replaceState(null, '', '#outside'); } catch {}   // some embedded viewers refuse this
     document.body.classList.add('lit');
   }
-  print(badge(p, { head: p.jail ? 'Inmate' : '', go: p.jail ? 'Visit the cell' : '' }), p.jail ? 'red' : '');
+  print(badge(p, { head: p.jail ? 'Inmate' : p.honor ? 'Honorary · AR5 Tower' : '', go: p.jail ? 'Visit the cell' : p.honor ? 'See the wall' : '' }), p.jail ? 'red' : p.honor ? 'gold' : '');
 }
 document.querySelectorAll('.lookup').forEach(f => f.addEventListener('submit', e => {
   e.preventDefault();
