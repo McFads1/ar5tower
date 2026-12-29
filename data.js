@@ -10,8 +10,8 @@ const PEOPLE = {
     file: { Number: '5', Clearance: 'All of it', Floor: 'All of them', Reports: 'To no one' },
     note: 'Look outside. Every light in the building just came on.'
   },
-  rachael: {
-    name: 'Rachael', role: 'CEO', room: 'ceo', photo: 'rachael.webp',
+  clyde: {
+    name: 'Clyde', role: 'CEO', room: 'ceo', photo: 'clyde.webp',
     file: { Floor: '54', Clearance: 'Signs the clearances', Meetings: 'You will be told', 'Open door policy': 'It is a very heavy door' },
     note: 'This search has been reported to the CEO’s office.'
   },
@@ -30,10 +30,10 @@ const PEOPLE = {
     file: { Position: 'Within 3 feet of AR', Clearance: 'Wherever AR is', Blinks: '2 this season', 'Days off': 'Declined' },
     note: 'Has never missed a block. Has never been introduced to a blitz that wanted to meet twice.'
   },
-  clyde: {
-    name: 'Clyde', role: 'Director of Operations', room: 'ops', photo: 'clyde.webp',
+  rachael: {
+    name: 'Rachael', role: 'Director of Operations', room: 'ops', photo: 'rachael.webp',
     file: { Floor: '20', Clearance: 'Every floor, every door', 'Morning question': 'Who did you help win today?', Downtime: '0 minutes' },
-    note: 'If something in the tower works, Clyde did that. If something broke, Clyde fixed it before you noticed.'
+    note: 'If something in the tower works, Rachael did that. If something broke, Rachael fixed it before you noticed.'
   },
   dashawn: {
     name: 'Dashawn', role: 'Director of Social Media', room: 'social', photo: 'dashawn.webp',
@@ -103,7 +103,7 @@ const ALIASES = {
   rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel',
   guard: 'blaine', security: 'blaine',
   lee: 'nick', nicholas: 'nick', pilot: 'nick',
-  ops: 'clyde', operations: 'clyde',
+  ops: 'rachael', operations: 'rachael', ceo: 'clyde',
   'ron d': 'rond', recovery: 'rond', coach: 'rond',
   deshawn: 'dashawn', deshaun: 'dashawn', dashaun: 'dashawn', shawn: 'dashawn', social: 'dashawn', media: 'dashawn'
 };
@@ -138,14 +138,14 @@ const ROOMS = [
   },
   {
     id: 'ceo', floor: '54', name: 'CEO’s office', win: [43, 11.5, 14, 4], eyes: [92, 8],
-    text: 'Rachael runs the building from here. You do not have an appointment.',
-    alt: 'Rachael smiling from behind a huge marble desk with a red button under glass and a chess board, next to a framed photo of Anthony Richardson from behind, name and number 5 on the jersey',
-    hello: 'Rachael has been expecting you. That is not good news.',
+    text: 'Clyde runs the building from here. You do not have an appointment.',
+    alt: 'Clyde in a black suit smiling from his leather chair behind a huge marble desk with a red button under glass and a chess board, next to a framed photo of Anthony Richardson from behind, name and number 5 on the jersey',
+    hello: 'Clyde has been expecting you. That is not good news.',
     things: [
-      { name: 'Red button', at: [20, 45, 22, 38], shake: true, say: ['You pressed it. Somewhere, a man was just fired.', 'You pressed it again. He was rehired and fired.', 'It is wired to nothing now. Rachael just likes to see who does it.'] },
-      { name: 'Chess board', at: [47, 44, 46, 26], say: ['Rachael is playing both sides and winning.', 'Mate in five. Of course it is five.'] },
-      { name: 'The photo', at: [65, 14.2, 21.7, 20.2], dot: 93, say: ['It faces the visitor chair. That is not an accident.', 'Rachael’s favorite view of him: walking up to the line like he already read the ending.', 'You asked who that is. The name is on the jersey. So is your exit.'] },
-      { name: 'Rachael', at: [37, 16, 24, 32], dot: 88, say: ['“You have thirty seconds. I started counting in the elevator.”', '“Great meeting.” There was no meeting.', '“Bench him? Security.” Big O is already in the doorway.'] }
+      { name: 'Red button', at: [20, 45, 22, 38], shake: true, say: ['You pressed it. Somewhere, a man was just fired.', 'You pressed it again. He was rehired and fired.', 'It is wired to nothing now. Clyde just likes to see who does it.'] },
+      { name: 'Chess board', at: [50, 46, 43, 23], say: ['Clyde is playing both sides and winning.', 'Mate in five. Of course it is five.'] },
+      { name: 'The photo', at: [65, 14.2, 21.7, 20.2], dot: 93, say: ['It faces the visitor chair. That is not an accident.', 'Clyde’s favorite view of him: walking up to the line like he already read the ending.', 'You asked who that is. The name is on the jersey. So is your exit.'] },
+      { name: 'Clyde', at: [33.5, 14, 24, 30], dot: 88, say: ['“You have thirty seconds. I started counting in the elevator.”', '“Great meeting.” There was no meeting.', '“Bench him? Security.” Big O is already in the doorway.'] }
     ]
   },
   {
@@ -226,21 +226,21 @@ const ROOMS = [
   },
   {
     id: 'ops', floor: '20', name: 'Operations', win: [58, 66.5, 5.5, 8], eyes: [12, 19],
-    text: 'Clyde keeps the tower running. Every elevator, every flight and every win goes through this room first.',
-    alt: 'A huge round blue-lit operations center with Clyde in a black OPS polo standing in front of the curved control console holding a tablet, with a neon sign reading Who did you help win today, an elevator diagram of the tower, an Air 5 cleared for takeoff screen, a Bad Takes Intercepted 5,555 counter, a clock at 5:55, a number 5 mug, empty workstations and windows over the night skyline',
-    hello: '“Who did you help win today?” Clyde is waiting for an answer.',
+    text: 'Rachael keeps the tower running. Every elevator, every flight and every win goes through this room first.',
+    alt: 'A huge round blue-lit operations center with Rachael in a black OPS polo and headset standing in front of the curved control console holding a tablet, with a neon sign reading Who did you help win today, an elevator diagram of the tower, an Air 5 cleared for takeoff screen, a Bad Takes Intercepted 5,555 counter, a clock at 5:55, a number 5 mug, empty workstations and windows over the night skyline',
+    hello: '“Who did you help win today?” Rachael is waiting for an answer.',
     things: [
-      { name: 'Clyde', at: [31, 41, 24, 59], dot: 55, say: ['“Who did you help win today?” You said “me.” Wrong answer.', '“Elevators run on time. Air 5 runs early. AR runs a 4.43.”', '“I do not have problems. I have operations.”', '“Big O on the door, Blaine on the cell, Nick in the air. Everybody is where they are supposed to be. Except you.”', '“Every play in this building ends the same way. Number 5 wins.”'] },
-      { name: 'The sign', at: [6.5, 25, 11.5, 21], dot: 96, say: ['Clyde asks everybody. Every morning. Even the elevator.', 'Wrong answers get reassigned to the prison. Blaine has the paperwork.'] },
-      { name: 'Elevators', at: [20.7, 28, 10.3, 24], say: ['Every elevator in the building, live. The one going to 55 never waits.', 'Clyde can stop any car between floors. He has. Ask Undisputed.'] },
+      { name: 'Rachael', at: [31, 41, 24, 59], dot: 55, say: ['“Who did you help win today?” You said “me.” Wrong answer.', '“Elevators run on time. Air 5 runs early. AR runs a 4.43.”', '“I do not have problems. I have operations.”', '“Big O on the door, Blaine on the cell, Nick in the air. Everybody is where they are supposed to be. Except you.”', '“Every play in this building ends the same way. Number 5 wins.”'] },
+      { name: 'The sign', at: [6.5, 25, 11.5, 21], dot: 96, say: ['Rachael asks everybody. Every morning. Even the elevator.', 'Wrong answers get reassigned to the prison. Blaine has the paperwork.'] },
+      { name: 'Elevators', at: [20.7, 28, 10.3, 24], say: ['Every elevator in the building, live. The one going to 55 never waits.', 'Rachael can stop any car between floors. She has. Ask Undisputed.'] },
       { name: 'Air 5', at: [32.4, 30.8, 18.7, 9.3], dot: 88, say: ['Nick is cleared. Nick is always cleared.', 'Flight plan: the tower, the stadium, the end zone.'] },
       { name: 'Bad takes', at: [51.8, 30.5, 15.3, 10], dot: 92, say: ['It went up by one while you read this.', 'Intercepted, logged and sent down to Ron. Most of them come from Cell 1.'] },
       { name: 'Cameras', at: [56, 41, 11, 10.5], say: ['Every hallway on every floor. One camera only shows a coat. It is fine. It is one of ours.', 'You are on camera 6. Wave.'] },
-      { name: 'Clock', at: [68.4, 31, 9, 8], say: ['It has said 5:55 since the tower opened. Clyde says it is right.', 'Shift starts at 5:55. Shift ends when AR says.'] },
-      { name: 'Mug', at: [58.5, 56.5, 4, 5], say: ['Coffee, black, in the number 5 mug. Do not touch the mug.', 'You touched the mug. Clyde saw it on camera 6.'] },
-      { name: 'Control board', at: [62.5, 55.5, 6.5, 5.5], shake: true, say: ['You flipped a switch. Every light in the tower blinked. Clyde did not look up.', 'That was the big red one. Every elevator is now express to 55.', '“Hands off the board.”'] },
-      { name: 'Windows', at: [79, 23.5, 21, 27], say: ['Clyde can see the stadium from here. He checks on it every hour in case AR needs it.', 'You can see the helipad lights from here. Nick just waved. Or that was a star.'] },
-      { name: 'Empty desks', at: [6, 50, 13.5, 9.5], say: ['Every desk has a name on it. Clyde runs all of them himself.', 'One chair is always warm. Nobody has ever seen who sits there.'] }
+      { name: 'Clock', at: [68.4, 31, 9, 8], say: ['It has said 5:55 since the tower opened. Rachael says it is right.', 'Shift starts at 5:55. Shift ends when AR says.'] },
+      { name: 'Mug', at: [58.5, 56.5, 4, 5], say: ['Coffee, black, in the number 5 mug. Do not touch the mug.', 'You touched the mug. Rachael saw it on camera 6.'] },
+      { name: 'Control board', at: [62.5, 55.5, 6.5, 5.5], shake: true, say: ['You flipped a switch. Every light in the tower blinked. Rachael did not look up.', 'That was the big red one. Every elevator is now express to 55.', '“Hands off the board.”'] },
+      { name: 'Windows', at: [79, 23.5, 21, 27], say: ['Rachael can see the stadium from here. She checks on it every hour in case AR needs it.', 'You can see the helipad lights from here. Nick just waved. Or that was a star.'] },
+      { name: 'Empty desks', at: [6, 50, 13.5, 9.5], say: ['Every desk has a name on it. Rachael runs all of them herself.', 'One chair is always warm. Nobody has ever seen who sits there.'] }
     ]
   },
   {
