@@ -47,8 +47,8 @@ const PEOPLE = {
   },
   frank: {
     name: 'Frank', role: 'Super Soldier Muscle', room: 'armory', photo: 'frank.webp',
-    file: { Floor: '32', Clearance: 'Whatever door is in front of him', 'Bench press': 'Yes', 'Face on file': 'Classified' },
-    note: 'Nobody has seen under the mask. Nobody has asked twice.'
+    file: { Floor: '32', Clearance: 'Whatever door is in front of him', 'Bench press': 'Yes', Mask: 'Off, for now' },
+    note: 'Took the mask off for the badge photo. Put it back on the second you started reading this.'
   },
   rond: {
     name: 'Ron’D', role: 'Recovery Coach', room: 'pool', photo: 'rond.webp',
@@ -216,10 +216,10 @@ const ROOMS = [
   {
     id: 'armory', floor: '32', name: 'The Armory', win: [29.5, 57, 4, 9], eyes: [60, 24],
     text: 'Frank’s floor. The Super Soldiers’ muscle trains here, and so does anyone who doubted AR, once.',
-    alt: 'Frank, a huge masked man in a skull balaclava and black tactical vest, standing with his arms crossed in a dark weight room with a white spray-painted skull wearing a number 5 football helmet on the wall, an AR5 squat rack, a taped punching bag, a HIT LIST whiteboard with every line crossed out, a training dummy in a red jersey and a giant tractor tire by the night city windows',
+    alt: 'Frank, a big bearded man in a black tactical vest holding a skull balaclava, standing with his arms crossed in a dark weight room with a white spray-painted skull wearing a number 5 football helmet on the wall, an AR5 squat rack, a taped punching bag, a HIT LIST whiteboard with every line crossed out, a training dummy in a red jersey and a giant tractor tire by the night city windows',
     hello: 'Frank does not say hello. Frank nods. You have been nodded at.',
     things: [
-      { name: 'Frank', at: [44.5, 31, 13.5, 56], dot: 72, say: ['Frank nods. That was the whole conversation.', 'He benched the squat rack. With the plates on. Then put it back exactly where it was.', 'Somebody said AR can’t throw. Frank wrote it down.', 'Nobody has seen his face. Big O says it is also a skull.', 'He takes the stairs. All 32 floors. Carrying the elevator.'] },
+      { name: 'Frank', at: [44.5, 31, 13.5, 56], dot: 72, say: ['Frank nods. That was the whole conversation.', 'He benched the squat rack. With the plates on. Then put it back exactly where it was.', 'Somebody said AR can’t throw. Frank wrote it down.', 'He took the mask off for you. That is the nicest thing Frank has ever done.', 'He takes the stairs. All 32 floors. Carrying the elevator.'] },
       { name: 'Hit list', at: [60.5, 31, 12.5, 18], say: ['Every name on it said AR was a bust. Every name is crossed out.', 'They were not hurt. They were corrected. Some of them post Super Soldier content now.', 'There is room for one more name. Choose your next tweet carefully.'] },
       { name: 'The skull', at: [22, 7, 36, 23], say: ['Frank painted it himself, in one night, with one can.', 'It wears a helmet because Frank believes in safety.', 'The 5 was not optional.'] },
       { name: 'Punching bag', at: [24.5, 30, 5.5, 30], shake: true, say: ['You hit it. It did not move. Frank saw that.', 'The duct tape is holding it together. Frank is holding the duct tape together.'] },
