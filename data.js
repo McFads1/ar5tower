@@ -45,6 +45,11 @@ const PEOPLE = {
     file: { Floor: '10', Clearance: 'Every account, every password', 'Posts today': '55 and counting', 'Screen time': 'Yes' },
     note: 'Already posted about this search. It is doing numbers.'
   },
+  frank: {
+    name: 'Frank', role: 'Super Soldier Muscle', room: 'armory', photo: 'frank.webp',
+    file: { Floor: '32', Clearance: 'Whatever door is in front of him', 'Bench press': 'Yes', 'Face on file': 'Classified' },
+    note: 'Nobody has seen under the mask. Nobody has asked twice.'
+  },
   rond: {
     name: 'Ron’D', role: 'Recovery Coach', room: 'pool', photo: 'rond.webp',
     file: { Floor: '35', Clearance: 'Pool deck, ice bath, the good towels', 'Ice bath record': '5 hours, 5 minutes', Stopwatch: 'Has never been stopped' },
@@ -111,6 +116,7 @@ const ALIASES = {
   ops: 'rachael', operations: 'rachael', ceo: 'clyde',
   warner: 'kurt', 'kurt warner': 'kurt',
   'ron d': 'rond', recovery: 'rond', coach: 'rond',
+  punisher: 'frank', muscle: 'frank', franky: 'frank', frankie: 'frank',
   deshawn: 'dashawn', deshaun: 'dashawn', dashaun: 'dashawn', shawn: 'dashawn', social: 'dashawn', media: 'dashawn'
 };
 
@@ -205,6 +211,25 @@ const ROOMS = [
       { name: 'AR towels', at: [14.2, 48.4, 7.8, 11.3], say: ['Take one. Kidding. Put it back.', 'They come out of the dryer already warm on AR.'] },
       { name: 'Ice bath', at: [3.5, 63, 36, 35], say: ['34 degrees. AR calls it lukewarm.', 'Big O does an hour in it and does not blink.'] },
       { name: 'Waterfall', at: [26, 21, 13.5, 29], say: ['There is no secret room behind the waterfall.', 'Please stop checking behind the waterfall.'] }
+    ]
+  },
+  {
+    id: 'armory', floor: '32', name: 'The Armory', win: [29.5, 57, 4, 9], eyes: [60, 24],
+    text: 'Frank’s floor. The Super Soldiers’ muscle trains here, and so does anyone who doubted AR, once.',
+    alt: 'Frank, a huge masked man in a skull balaclava and black tactical vest, standing with his arms crossed in a dark weight room with a white spray-painted skull wearing a number 5 football helmet on the wall, an AR5 squat rack, a taped punching bag, a HIT LIST whiteboard with every line crossed out, a training dummy in a red jersey and a giant tractor tire by the night city windows',
+    hello: 'Frank does not say hello. Frank nods. You have been nodded at.',
+    things: [
+      { name: 'Frank', at: [44.5, 31, 13.5, 56], dot: 72, say: ['Frank nods. That was the whole conversation.', 'He benched the squat rack. With the plates on. Then put it back exactly where it was.', 'Somebody said AR can’t throw. Frank wrote it down.', 'Nobody has seen his face. Big O says it is also a skull.', 'He takes the stairs. All 32 floors. Carrying the elevator.'] },
+      { name: 'Hit list', at: [60.5, 31, 12.5, 18], say: ['Every name on it said AR was a bust. Every name is crossed out.', 'They were not hurt. They were corrected. Some of them post Super Soldier content now.', 'There is room for one more name. Choose your next tweet carefully.'] },
+      { name: 'The skull', at: [22, 7, 36, 23], say: ['Frank painted it himself, in one night, with one can.', 'It wears a helmet because Frank believes in safety.', 'The 5 was not optional.'] },
+      { name: 'Punching bag', at: [24.5, 30, 5.5, 30], shake: true, say: ['You hit it. It did not move. Frank saw that.', 'The duct tape is holding it together. Frank is holding the duct tape together.'] },
+      { name: 'Squat rack', at: [0, 12, 21, 66], say: ['Warm-up weight. For Frank. Do not touch it.', 'Every plate says AR5, so every rep counts for him.'] },
+      { name: 'Chalk', at: [8, 79.7, 8, 12.5], say: ['Not chalk. Crushed doubts.', 'Frank uses a whole bucket a day. His hands are dry from all the receipts.'] },
+      { name: 'Dumbbells', at: [31, 50, 13, 17], say: ['They go up to 150. Frank asked for heavier ones. They do not make heavier ones.', 'Re-rack your weights. Frank is watching. Frank is always watching.'] },
+      { name: 'Training dummy', at: [78, 38.5, 9, 30.5], say: ['Wears whatever jersey the next opponent wears.', 'This one has been through four seasons and one very long Tuesday.'] },
+      { name: 'Protein shakes', at: [68, 46, 7.6, 20], say: ['Chocolate, vanilla and “5”. Do not ask what is in “5”.', 'Take one and Frank will know. He counts them.'] },
+      { name: 'Tire', at: [74.5, 70, 25.5, 26], say: ['Off a monster truck. Frank flips it to warm up.', 'Frank flipped it out the window once. The people on 31 still talk about it.'] },
+      { name: 'Windows', at: [87, 4, 13, 30], say: ['Frank watches the city from here. The city behaves.'] }
     ]
   },
   {
