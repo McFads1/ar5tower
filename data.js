@@ -36,9 +36,9 @@ const PEOPLE = {
     note: 'Has never missed a block. Has never been introduced to a blitz that wanted to meet twice.'
   },
   rachael: {
-    name: 'Rachael', role: 'Director of Operations', room: 'ops', photo: 'rachael.webp',
-    file: { Floor: '20', Clearance: 'Every floor, every door', 'Morning question': 'Who did you help win today?', Downtime: '0 minutes' },
-    note: 'If something in the tower works, Rachael did that. If something broke, Rachael fixed it before you noticed.'
+    name: 'Rachael', role: 'Chief of Staff', room: 'staff', photo: 'rachael.webp',
+    file: { Floor: '53', Clearance: 'Decides yours', Calendar: 'AR’s, not yours', 'Meetings denied today': '555' },
+    note: 'Promoted from Operations. If you want five minutes with AR, she is the five minutes.'
   },
   dashawn: {
     name: 'Dashawn', role: 'Director of Social Media', room: 'social', photo: 'dashawn.webp',
@@ -113,7 +113,7 @@ const ALIASES = {
   rachel: 'rachael', nikel: 'nikell', nickell: 'nikell', dan: 'daniel', danny: 'daniel', dj: 'daniel', jones: 'daniel',
   guard: 'blaine', security: 'blaine',
   lee: 'nick', nicholas: 'nick', pilot: 'nick',
-  ops: 'rachael', operations: 'rachael', ceo: 'clyde',
+  ops: 'rachael', operations: 'rachael', staff: 'rachael', chief: 'rachael', 'chief of staff': 'rachael', ceo: 'clyde',
   warner: 'kurt', 'kurt warner': 'kurt',
   'ron d': 'rond', recovery: 'rond', coach: 'rond',
   punisher: 'frank', muscle: 'frank', franky: 'frank', frankie: 'frank',
@@ -159,6 +159,26 @@ const ROOMS = [
       { name: 'Chess board', at: [50, 46, 43, 23], say: ['Clyde is playing both sides and winning.', 'Mate in five. Of course it is five.'] },
       { name: 'The photo', at: [65, 14.2, 21.7, 20.2], dot: 93, say: ['It faces the visitor chair. That is not an accident.', 'Clyde’s favorite view of him: walking up to the line like he already read the ending.', 'You asked who that is. The name is on the jersey. So is your exit.'] },
       { name: 'Clyde', at: [33.5, 14, 24, 30], dot: 88, say: ['“You have thirty seconds. I started counting in the elevator.”', '“Great meeting.” There was no meeting.', '“Bench him? Security.” Big O is already in the doorway.'] }
+    ]
+  },
+  {
+    id: 'staff', floor: '53', name: 'Chief of Staff', win: [30, 17, 3, 13], eyes: [2, 6],
+    text: 'Rachael’s office. Nobody gets to AR without getting past her first, and nobody gets past her.',
+    alt: 'Rachael smiling in a navy blazer with an earpiece, holding a tablet, in a navy and gold office with a tall door marked with a gold 5 behind a royal blue velvet rope and a By Appointment sign, five clocks all reading 5:55 above a big AR’s Schedule board, and a glass desk with a Chief of Staff nameplate, two phones, a red DENIED stamp, a stack of papers and a number 5 mug, with the night skyline and clouds outside',
+    hello: '“Do you have an appointment?”',
+    things: [
+      { name: 'Rachael', at: [25, 34.5, 20, 65.5], dot: 62, say: ['“Do you have an appointment?” You do not. She checked.', '“AR’s next opening is in 2031. I can put you on the waitlist for the waitlist.”', '“I never say no. I say ‘let me check.’ Then the stamp says no.”', '“Clyde runs the company. I run Clyde’s calendar.”', '“Who did you help win today?” She still asks. That is how she got promoted.'] },
+      { name: 'The door', at: [5, 10, 19, 42], say: ['AR’s suite is two floors up. This door is the only way there. Do not ask how.', 'Big O tried the door once, as a test. He passed the test. He did not get through the door.'] },
+      { name: 'Velvet rope', at: [5, 53, 19, 23], say: ['Royal blue velvet. Stronger than steel.', 'You touched the rope. Rachael booked you in for Never, 5:55.'] },
+      { name: 'Clocks', at: [35, 21.5, 38, 7.5], say: ['Five clocks, five time zones. They all say 5:55, because AR’s time is the only time.', 'She is never late. Time is late.'] },
+      { name: 'AR’s schedule', at: [45.5, 29.5, 26.5, 29], say: ['Every block says the same thing: Win.', 'Tuesday 5:55: ice bath with Ron’D. Tuesday 5:56: be him.', 'Your meeting is on there somewhere. Keep scrolling. Keep scrolling. It is in 2031.'] },
+      { name: 'Nameplate', at: [59, 68, 12.5, 7], say: ['Chief of Staff. Promoted from Operations. Operations still calls her first.', 'Solid brass. Clyde’s says CEO. Hers is bigger.'] },
+      { name: 'DENIED stamp', at: [75, 66, 4.5, 9], shake: true, say: ['DENIED.', 'DENIED. You did not even ask for anything.', 'She stamped your search. It is in the pile now.'] },
+      { name: 'The pile', at: [80.5, 65, 12, 6], say: ['Meeting requests for AR. Every one stamped. The pile grows faster than the bad takes.', 'Somewhere in there is a request from a reporter who called AR a bust. It is at the bottom. It will stay at the bottom.'] },
+      { name: 'Mug', at: [84.5, 71.5, 6.5, 8], say: ['The number 5 mug came up from Operations with her. Do not touch the mug.', 'Black coffee. Refilled at 5:55. Every 5:55.'] },
+      { name: 'Phones', at: [48.5, 59.5, 14, 7.5], say: ['One line is for AR. The other is for everyone else. Guess which one she picks up.', 'The left phone rang. It was Clyde. She put him on hold.'] },
+      { name: 'Chair', at: [75, 53, 12.5, 12], say: ['She has never sat in it. Sitting is for people without a schedule.'] },
+      { name: 'Windows', at: [76, 8, 24, 42], say: ['Fifty-three floors up. The clouds need an appointment too.', 'She can see the stadium from here. She has it booked through February.'] }
     ]
   },
   {
@@ -258,21 +278,21 @@ const ROOMS = [
   },
   {
     id: 'ops', floor: '20', name: 'Operations', win: [58, 66.5, 5.5, 8], eyes: [12, 19],
-    text: 'Rachael keeps the tower running. Every elevator, every flight and every win goes through this room first.',
-    alt: 'A huge round blue-lit operations center with Rachael in a black OPS polo and headset standing in front of the curved control console holding a tablet, with a neon sign reading Who did you help win today, an elevator diagram of the tower, an Air 5 cleared for takeoff screen, a Bad Takes Intercepted 5,555 counter, a clock at 5:55, a number 5 mug, empty workstations and windows over the night skyline',
-    hello: '“Who did you help win today?” Rachael is waiting for an answer.',
+    text: 'Operations. Rachael ran this floor until she was promoted to Chief of Staff. The job is open. The floor still runs on her schedule.',
+    alt: 'A huge round blue-lit operations center, empty, with a headset left on the curved control console, a a neon sign reading Who did you help win today, an elevator diagram of the tower, an Air 5 cleared for takeoff screen, a Bad Takes Intercepted 5,555 counter, a clock at 5:55, a number 5 mug, empty workstations and windows over the night skyline',
+    hello: 'The headset is still warm. Rachael is up on 53 now, and she can still hear you.',
     things: [
-      { name: 'Rachael', at: [31, 41, 24, 59], dot: 55, say: ['“Who did you help win today?” You said “me.” Wrong answer.', '“Elevators run on time. Air 5 runs early. AR runs a 4.43.”', '“I do not have problems. I have operations.”', '“Big O on the door, Blaine on the cell, Nick in the air. Everybody is where they are supposed to be. Except you.”', '“Every play in this building ends the same way. Number 5 wins.”'] },
+      { name: 'Her headset', at: [46, 54, 8, 9], say: ['Rachael left it here when she moved up to 53. It still picks up everything.', 'Put it on. You hear: “Who did you help win today?” She is on the line. She is always on the line.', 'The job is open. The headset is not. Do not touch the headset.'] },
       { name: 'The sign', at: [6.5, 25, 11.5, 21], dot: 96, say: ['Rachael asks everybody. Every morning. Even the elevator.', 'Wrong answers get reassigned to the prison. Blaine has the paperwork.'] },
       { name: 'Elevators', at: [20.7, 28, 10.3, 24], say: ['Every elevator in the building, live. The one going to 55 never waits.', 'Rachael can stop any car between floors. She has. Ask Undisputed.'] },
       { name: 'Air 5', at: [32.4, 30.8, 18.7, 9.3], dot: 88, say: ['Nick is cleared. Nick is always cleared.', 'Flight plan: the tower, the stadium, the end zone.'] },
       { name: 'Bad takes', at: [51.8, 30.5, 15.3, 10], dot: 92, say: ['It went up by one while you read this.', 'Intercepted, logged and sent down to Ron. Most of them come from Cell 1.'] },
       { name: 'Cameras', at: [56, 41, 11, 10.5], say: ['Every hallway on every floor. One camera only shows a coat. It is fine. It is one of ours.', 'You are on camera 6. Wave.'] },
       { name: 'Clock', at: [68.4, 31, 9, 8], say: ['It has said 5:55 since the tower opened. Rachael says it is right.', 'Shift starts at 5:55. Shift ends when AR says.'] },
-      { name: 'Mug', at: [58.5, 56.5, 4, 5], say: ['Coffee, black, in the number 5 mug. Do not touch the mug.', 'You touched the mug. Rachael saw it on camera 6.'] },
+      { name: 'Mug', at: [58.5, 56.5, 4, 5], say: ['Her spare number 5 mug. The real one went up to 53 with her.', 'You touched the mug. Rachael saw it on camera 6, from 33 floors up.'] },
       { name: 'Control board', at: [62.5, 55.5, 6.5, 5.5], shake: true, say: ['You flipped a switch. Every light in the tower blinked. Rachael did not look up.', 'That was the big red one. Every elevator is now express to 55.', '“Hands off the board.”'] },
-      { name: 'Windows', at: [79, 23.5, 21, 27], say: ['Rachael can see the stadium from here. She checks on it every hour in case AR needs it.', 'You can see the helipad lights from here. Nick just waved. Or that was a star.'] },
-      { name: 'Empty desks', at: [6, 50, 13.5, 9.5], say: ['Every desk has a name on it. Rachael runs all of them herself.', 'One chair is always warm. Nobody has ever seen who sits there.'] }
+      { name: 'Windows', at: [79, 23.5, 21, 27], say: ['Rachael used to check on the stadium from here every hour. Now she checks from 53, every half hour.', 'You can see the helipad lights from here. Nick just waved. Or that was a star.'] },
+      { name: 'Empty desks', at: [6, 50, 13.5, 9.5], say: ['Every desk has a name on it. Rachael still runs all of them, from upstairs.', 'One chair is always warm. Nobody has ever seen who sits there.'] }
     ]
   },
   {
