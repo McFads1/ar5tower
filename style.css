@@ -173,3 +173,12 @@ dialog::backdrop{background:#02040acc}
  #music a{display:none}
  body{padding-bottom:64px}
 }
+
+/* New Year 2027 (newyear.js), remove with it */
+.ny #tower{container-type:inline-size}
+.ny-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ny-screen{position:absolute;left:24.6%;top:87.9%;width:13.4%;height:7.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15cqw;background:radial-gradient(ellipse at 50% 50%,#0b1f55 0 55%,#0a1a45 75%,#0a1a4500);color:#fff;font-weight:800;font-stretch:90%;line-height:1;text-align:center;pointer-events:none;text-shadow:0 0 .6cqw #7fa6ff}
+.ny-screen b{font-size:1.45cqw;letter-spacing:.05em}
+.ny-screen strong{font-size:3.6cqw;color:#ffd36b;text-shadow:0 0 1cqw #ffb800aa;animation:breathe 1.6s infinite alternate}
+.ny-screen span{font-size:1cqw;letter-spacing:.12em;color:#bfe0ff}
+.ny-note{color:#ffd36b}
